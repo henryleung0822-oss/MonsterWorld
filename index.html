@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07080d">
+<title>異世界精靈 Monster World</title>
+<style>
+/* ============================================================
+   基礎
+   --u = 畫面寬度的 1%（由 JS 依 9:16 容器計算）
+============================================================ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#e8eef7;
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  color:#22303f;-webkit-font-smoothing:antialiased;user-select:none}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 0%,#ffffff 0%,#e8eef7 58%,#dbe4f0 100%)}
+
+#stage{position:relative;overflow:hidden;background:#f7f9fd;
+  font-size:calc(var(--u,1px)*4);
+  box-shadow:0 calc(var(--u,1px)*3) calc(var(--u,1px)*12) rgba(40,58,88,.20)}
+
+/* ---------- 畫面切換 ---------- */
+.screen{position:absolute;inset:0;display:none;flex-direction:column;
+  opacity:0;transition:opacity .26s ease}
+.screen.on{display:flex;opacity:1}
+
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;
+  transition:opacity .4s}
+.bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(247,249,253,.20) 40%,rgba(247,249,253,.94) 100%)}
+.bg.blur{filter:blur(calc(var(--u)*2.4)) saturate(1.05)}
+.bg.blur::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.96) 100%)}
+
+/* ---------- 通用元件 ---------- */
+.btn{display:flex;align-items:center;justify-content:center;
+  width:100%;height:calc(var(--u)*11);border-radius:calc(var(--u)*3.2);
+  font-size:calc(var(--u)*4.2);font-weight:700;letter-spacing:.06em;
+  transition:transform .12s ease,box-shadow .18s ease,filter .18s;}
+.btn:active{transform:scale(.97)}
+.btn.primary{color:#57380b;
+  background:linear-gradient(135deg,#ffe9b8 0%,#ffcb6b 52%,#f7a93f 100%);
+  box-shadow:0 calc(var(--u)*1) calc(var(--u)*2.8) rgba(226,158,58,.34),
+             inset 0 1px 0 rgba(255,255,255,.75)}
+.btn.ghost{color:#36485f;background:rgba(255,255,255,.9);
+  border:1px solid rgba(60,88,124,.16);
+  box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.8) rgba(50,74,110,.10)}
+.btn.danger{color:#a3202b;background:rgba(255,238,240,.96);
+  border:1px solid rgba(224,88,98,.42)}
+.btn.small{height:calc(var(--u)*9);font-size:calc(var(--u)*3.6);border-radius:calc(var(--u)*2.6)}
+.btn[disabled]{opacity:.42;pointer-events:none;box-shadow:none}
+
+.chip{display:inline-flex;align-items:center;gap:calc(var(--u)*.8);
+  padding:calc(var(--u)*.5) calc(var(--u)*1.8);border-radius:999px;
+  font-size:calc(var(--u)*2.8);font-weight:800;
+  background:color-mix(in srgb,var(--c1,#888) 20%,#ffffff);
+  border:1px solid color-mix(in srgb,var(--c1,#888) 58%,#ffffff);
+  color:#31414f}
+
+/* ---------- 起始畫面 ---------- */
+#s-title{align-items:center;justify-content:flex-end;padding:0 0 calc(var(--u)*4)}
+#s-title .bg{background-position:center top}
+#s-title::after{content:"";position:absolute;left:0;right:0;bottom:0;
+  height:calc(var(--u)*26);z-index:1;
+  background:linear-gradient(180deg,rgba(247,249,253,0) 0%,rgba(247,249,253,.86) 42%,rgba(247,249,253,.98) 100%)}
+.logo{font-size:calc(var(--u)*11);font-weight:900;letter-spacing:.08em;line-height:1.12;
+  text-shadow:0 calc(var(--u)*.6) calc(var(--u)*3) rgba(0,0,0,.75)}
+.logo em{font-style:normal;
+  background:linear-gradient(120deg,#ffe6a8,#ffb04d 45%,#ff7a5c);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:calc(var(--u)*1.4);font-size:calc(var(--u)*2.6);letter-spacing:.4em;
+  color:rgba(255,255,255,.62);text-transform:uppercase}
+.title-actions{position:relative;z-index:2;width:calc(var(--u)*68);
+  display:flex;flex-direction:column;gap:calc(var(--u)*2.4);margin-bottom:calc(var(--u)*2)}
+.ver{position:absolute;bottom:calc(var(--u)*3.4);font-size:calc(var(--u)*2.6);
+  color:rgba(52,74,102,.5);z-index:2}
+
+/* ---------- 選擇類畫面 ---------- */
+.pick-head{position:relative;z-index:2;padding:calc(var(--u)*8) calc(var(--u)*7) calc(var(--u)*3)}
+.pick-head h1{margin:0;font-size:calc(var(--u)*6);font-weight:800;letter-spacing:.04em;
+  color:#1f2d3d}
+.pick-head p{margin:calc(var(--u)*1.2) 0 0;font-size:calc(var(--u)*3.2);
+  color:#68798c;line-height:1.5}
+.pick-body{position:relative;z-index:2;flex:1;overflow-y:auto;padding:0 calc(var(--u)*7);
+  display:flex;flex-direction:column;gap:calc(var(--u)*3)}
+.pick-foot{position:relative;z-index:2;padding:calc(var(--u)*3) calc(var(--u)*7) calc(var(--u)*6)}
+
+/* 性別卡 */
+.gender-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*3.4);flex:1;align-content:center}
+.gender-card{position:relative;overflow:hidden;border-radius:calc(var(--u)*3.4);
+  border:2px solid rgba(255,255,255,.9);aspect-ratio:3/4.4;background:#eef3fa;
+  box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(45,66,95,.14);
+  transition:transform .16s,border-color .2s,box-shadow .2s}
+.gender-card .ph{position:absolute;inset:0;background-size:cover;background-position:center 22%}
+.gender-card .ph::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,0) 45%,rgba(255,255,255,.92) 100%)}
+.gender-card span{position:absolute;left:0;right:0;bottom:calc(var(--u)*2.4);
+  text-align:center;font-size:calc(var(--u)*4.4);font-weight:800;letter-spacing:.1em;
+  color:#22303f;z-index:2}
+.gender-card.sel{border-color:#f7a93f;transform:translateY(calc(var(--u)*-1));
+  box-shadow:0 calc(var(--u)*1.4) calc(var(--u)*4) rgba(226,158,58,.30)}
+
+/* 夥伴卡 */
+.mon-card{display:flex;gap:calc(var(--u)*3);align-items:center;
+  padding:calc(var(--u)*2.6) calc(var(--u)*3);border-radius:calc(var(--u)*3.2);
+  border:2px solid rgba(255,255,255,.95);
+  background:linear-gradient(160deg,#ffffff,#f3f7fd);
+  box-shadow:0 calc(var(--u)*.9) calc(var(--u)*2.4) rgba(45,66,95,.10);
+  transition:border-color .2s,transform .14s,box-shadow .2s}
+.mon-card:active{transform:scale(.985)}
+.mon-card.sel{border-color:#54a8f0;
+  box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*3.4) rgba(74,152,222,.28)}
+
+.sprite-box{position:relative;flex:0 0 auto;display:grid;place-items:center;overflow:visible;
+  border-radius:calc(var(--u)*2.6);
+  background:radial-gradient(circle at 50% 52%,rgba(126,170,235,.24),transparent 70%)}
+.sprite-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 calc(var(--u)*.7) calc(var(--u)*1.4) rgba(52,78,112,.28))}
+.sprite-box.miss img{display:none}
+.sprite-box.miss::after{content:"?";font-size:calc(var(--u)*7);font-weight:900;
+  color:rgba(52,74,102,.32)}
+
+.mon-info{flex:1;min-width:0}
+.mon-line1{display:flex;align-items:center;gap:calc(var(--u)*1.6);margin-bottom:calc(var(--u)*1.4)}
+.mon-name{font-size:calc(var(--u)*4.4);font-weight:800;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;color:#1f2d3d}
+.mon-lv{font-size:calc(var(--u)*3.1);font-weight:800;color:#c98319;
+  font-variant-numeric:tabular-nums}
+.mini-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*1)}
+.mini-bars div{text-align:center}
+.mini-bars i{display:block;height:calc(var(--u)*1.6);border-radius:999px;
+  background:rgba(78,105,140,.14);overflow:hidden;margin-bottom:calc(var(--u)*.7)}
+.mini-bars i>b{display:block;height:100%;border-radius:999px}
+.mini-bars em{font-style:normal;font-size:calc(var(--u)*2.3);color:#7a8b9e}
+.mini-bars strong{display:block;font-size:calc(var(--u)*2.7);font-weight:700;
+  font-variant-numeric:tabular-nums;color:#2a3a4c}
+.avg-tag{font-size:calc(var(--u)*2.7);color:#8496a9;margin-top:calc(var(--u)*1.2)}
+
+/* ---------- 主介面 ---------- */
+#s-main{padding-bottom:0}
+#main-bg::after{content:none}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;
+  justify-content:space-between;padding:calc(var(--u)*3.2) calc(var(--u)*4.6)}
+.coin-pill{display:flex;align-items:center;gap:calc(var(--u)*1.4);
+  padding:calc(var(--u)*1) calc(var(--u)*3);border-radius:999px;
+  background:rgba(255,255,255,.94);border:1px solid rgba(226,158,58,.38);
+  box-shadow:0 calc(var(--u)*.7) calc(var(--u)*2) rgba(52,74,102,.14);
+  font-size:calc(var(--u)*3.9);font-weight:800;color:#b8770f;
+  font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.coin-pill svg{width:calc(var(--u)*4);height:calc(var(--u)*4)}
+.icon-btn{width:calc(var(--u)*9.6);height:calc(var(--u)*9.6);border-radius:50%;
+  display:grid;place-items:center;background:rgba(255,255,255,.94);
+  border:1px solid rgba(60,88,124,.14);
+  box-shadow:0 calc(var(--u)*.7) calc(var(--u)*2) rgba(52,74,102,.14);
+  color:#54687f;transition:transform .18s,background .2s}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:calc(var(--u)*4.8);height:calc(var(--u)*4.8);color:#54687f}
+#btn-settings svg{animation:spin 11s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 上半部：圖片在左（金幣正下方），屬性/名稱/能力值在右 */
+.upper{position:relative;z-index:2;flex:0 0 auto;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:calc(var(--u)*2);
+  padding:calc(var(--u)*2.4) calc(var(--u)*4.6) 0}
+.partner-sprite{width:calc(var(--u)*41);height:calc(var(--u)*41);flex:0 0 auto;
+  animation:float 4.6s ease-in-out infinite}
+.partner-sprite img{filter:drop-shadow(0 calc(var(--u)*1.4) calc(var(--u)*2.4) rgba(52,78,112,.30))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--u)*-1.2))}}
+
+.info-col{flex:0 0 auto;width:calc(var(--u)*47);min-width:0;
+  display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+.partner-id{display:flex;align-items:center;gap:calc(var(--u)*1.4);flex-wrap:wrap}
+.partner-id b{font-size:calc(var(--u)*4.6);font-weight:800;letter-spacing:.02em;
+  color:#1c2a3a;text-shadow:0 1px 2px rgba(255,255,255,.95)}
+.partner-id .lv{font-size:calc(var(--u)*3);font-weight:800;color:#b8770f;
+  background:rgba(255,255,255,.95);padding:calc(var(--u)*.3) calc(var(--u)*1.4);
+  border-radius:999px;border:1px solid rgba(226,158,58,.36);white-space:nowrap}
+
+.stats{width:100%;
+  padding:calc(var(--u)*2.4) calc(var(--u)*2.6);border-radius:calc(var(--u)*2.4);
+  background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2.2) rgba(52,78,112,.12);
+  display:flex;flex-direction:column;gap:calc(var(--u)*1.5)}
+.stat{display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.stat .sl{width:calc(var(--u)*6.6);font-size:calc(var(--u)*2.7);color:#68798c;flex:0 0 auto}
+.bar{flex:1;height:calc(var(--u)*2.2);border-radius:999px;
+  background:rgba(78,105,140,.15);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:999px;
+  transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.stat b{width:calc(var(--u)*7.4);text-align:right;font-size:calc(var(--u)*2.9);
+  font-variant-numeric:tabular-nums;font-weight:800;color:#2a3a4c;flex:0 0 auto}
+
+/* 下半部：右方功能按鈕，一行一個 */
+.lower{position:relative;z-index:2;flex:1;min-height:0;display:flex;
+  align-items:flex-end;justify-content:space-between;gap:calc(var(--u)*2);
+  padding:calc(var(--u)*2) calc(var(--u)*4.6) calc(var(--u)*3.6)}
+.mini-card{width:calc(var(--u)*30);border-radius:calc(var(--u)*2.6);
+  background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 calc(var(--u)*.7) calc(var(--u)*2) rgba(52,78,112,.10);
+  padding:calc(var(--u)*2) calc(var(--u)*2.2);
+  display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.mini-card .row{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:calc(var(--u)*2.4);color:#78899c}
+.mini-card .row b{font-size:calc(var(--u)*2.8);color:#28384a;
+  font-variant-numeric:tabular-nums;font-weight:800}
+
+.menu{display:flex;flex-direction:column;gap:calc(var(--u)*1.5);
+  width:calc(var(--u)*47)}
+.menu button{display:flex;align-items:center;gap:calc(var(--u)*2);
+  height:calc(var(--u)*8.6);padding:0 calc(var(--u)*2.6);
+  border-radius:calc(var(--u)*2.4);
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.6) rgba(52,78,112,.12);
+  font-size:calc(var(--u)*3.2);font-weight:700;letter-spacing:.04em;color:#2b3c4f;
+  text-align:left;transition:transform .14s,box-shadow .2s,border-color .2s}
+.menu button:active{transform:scale(.972)}
+.menu button:hover{border-color:rgba(120,168,224,.55)}
+.menu button svg{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);flex:0 0 auto;
+  color:#4f8ad4;stroke-width:1.8}
+.menu button span{flex:1;text-align:left}
+.menu button::after{content:"";width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);
+  border-right:2px solid rgba(90,120,155,.42);border-bottom:2px solid rgba(90,120,155,.42);
+  transform:rotate(-45deg);flex:0 0 auto;margin-right:calc(var(--u)*.6)}
+
+/* ---------- 底部彈出面板 ---------- */
+.sheet{position:absolute;inset:0;z-index:30;display:none}
+.sheet.on{display:block}
+.sheet-mask{position:absolute;inset:0;background:rgba(38,56,80,.28);
+  backdrop-filter:blur(2px);opacity:0;transition:opacity .24s}
+.sheet.on .sheet-mask{opacity:1}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:86%;
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#ffffff,#f4f7fc);
+  border-top:1px solid rgba(255,255,255,.9);
+  border-radius:calc(var(--u)*4.4) calc(var(--u)*4.4) 0 0;
+  transform:translateY(100%);transition:transform .3s cubic-bezier(.22,.9,.28,1);
+  box-shadow:0 calc(var(--u)*-1.6) calc(var(--u)*6) rgba(45,66,95,.22)}
+.sheet.on .panel{transform:translateY(0)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;
+  padding:calc(var(--u)*3.6) calc(var(--u)*5) calc(var(--u)*2.4);
+  border-bottom:1px solid rgba(78,105,140,.12)}
+.panel-head h2{margin:0;font-size:calc(var(--u)*4.6);font-weight:800;letter-spacing:.04em;
+  color:#1f2d3d}
+.panel-close{width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);border-radius:50%;
+  display:grid;place-items:center;background:rgba(78,105,140,.09);
+  font-size:calc(var(--u)*4);color:#6b7d91}
+.panel-body{padding:calc(var(--u)*3.4) calc(var(--u)*5) calc(var(--u)*6);
+  overflow-y:auto;display:flex;flex-direction:column;gap:calc(var(--u)*2.6)}
+
+.info-row{display:flex;justify-content:space-between;align-items:center;
+  font-size:calc(var(--u)*3.3);color:#68798c;
+  padding:calc(var(--u)*1) 0}
+.info-row b{color:#22303f;font-weight:700}
+
+.note{font-size:calc(var(--u)*3.1);line-height:1.62;color:#5d6f83;
+  background:rgba(96,130,170,.09);border-left:3px solid rgba(96,150,215,.62);
+  padding:calc(var(--u)*2.2) calc(var(--u)*2.6);border-radius:0 calc(var(--u)*2) calc(var(--u)*2) 0}
+.note b{color:#2b4a6b}
+
+/* 收集盒 / 圖鑑 */
+.list{display:flex;flex-direction:column;gap:calc(var(--u)*2.2)}
+.dex-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*1.8)}
+.dex-cell{position:relative;border-radius:calc(var(--u)*2.2);padding:calc(var(--u)*1.2);
+  background:rgba(255,255,255,.9);border:1px solid rgba(78,105,140,.13);
+  display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.5)}
+.dex-cell .sb{width:100%;aspect-ratio:1;height:auto}
+.dex-cell.locked .sb img{filter:brightness(0) saturate(0);opacity:.22}
+.dex-cell span{font-size:calc(var(--u)*2.3);text-align:center;color:#8496a9;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dex-cell.caught{border-color:rgba(52,180,110,.45);background:rgba(70,200,120,.12)}
+.dex-cell.caught span{color:#1f7a4d;font-weight:700}
+.badge{position:absolute;top:calc(var(--u)*.8);right:calc(var(--u)*.8);
+  font-size:calc(var(--u)*2);font-weight:800;padding:0 calc(var(--u)*.8);
+  border-radius:999px;background:#2fb96a;color:#ffffff}
+
+/* 確認框 */
+.confirm{display:flex;flex-direction:column;gap:calc(var(--u)*2.4);
+  padding:calc(var(--u)*2.6);border-radius:calc(var(--u)*2.8);
+  background:rgba(255,240,242,.95);border:1px solid rgba(224,88,98,.42);
+  animation:pop .22s ease}
+.confirm p{margin:0;font-size:calc(var(--u)*3.1);line-height:1.6;color:#8f2531}
+.confirm .acts{display:flex;gap:calc(var(--u)*2.2)}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* toast */
+#toast{position:absolute;left:50%;bottom:calc(var(--u)*16);transform:translateX(-50%) translateY(calc(var(--u)*2));
+  z-index:60;padding:calc(var(--u)*2) calc(var(--u)*4);border-radius:999px;
+  background:rgba(28,42,58,.94);border:1px solid rgba(255,255,255,.24);
+  color:#fff;
+  font-size:calc(var(--u)*3.2);opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s;white-space:nowrap;max-width:86%;
+  overflow:hidden;text-overflow:ellipsis}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+
+    <!-- ========== 起始畫面 ========== -->
+    <section class="screen" id="s-title">
+      <div class="bg" data-bg="opening"></div>
+      <div class="title-actions">
+        <button class="btn primary" id="btn-new">開始新冒險</button>
+        <button class="btn ghost" id="btn-continue" hidden>繼續冒險</button>
+      </div>
+      <div class="ver">v0.1 ・ 基礎介面</div>
+    </section>
+
+    <!-- ========== 選擇主角 ========== -->
+    <section class="screen" id="s-gender">
+      <div class="bg blur" data-bg="opening"></div>
+      <div class="pick-head">
+        <h1>你是誰？</h1>
+        <p>選擇你的冒險者身份，主介面將隨之切換。</p>
+      </div>
+      <div class="pick-body">
+        <div class="gender-grid">
+          <button class="gender-card" data-gender="boy">
+            <div class="ph" data-bg="boy"></div><span>男主角</span>
+          </button>
+          <button class="gender-card" data-gender="girl">
+            <div class="ph" data-bg="girl"></div><span>女主角</span>
+          </button>
+        </div>
+      </div>
+      <div class="pick-foot">
+        <button class="btn primary" id="btn-gender-next" disabled>下一步</button>
+      </div>
+    </section>
+
+    <!-- ========== 選擇拍檔 ========== -->
+    <section class="screen" id="s-partner">
+      <div class="bg blur" data-bg="opening"></div>
+      <div class="pick-head">
+        <h1>選擇你的拍檔</h1>
+        <p>三隻精靈皆為 Lv.5，能力各有側重。</p>
+      </div>
+      <div class="pick-body" id="partner-list"></div>
+      <div class="pick-foot">
+        <button class="btn primary" id="btn-partner-start" disabled>開始冒險</button>
+      </div>
+    </section>
+
+    <!-- ========== 主介面 ========== -->
+    <section class="screen" id="s-main">
+      <div class="bg" id="main-bg"></div>
+
+      <header class="topbar">
+        <div class="coin-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7.5v9M9.6 9.6h3.6a2.1 2.1 0 0 1 0 4.2H9.6"/>
+          </svg>
+          <span id="coins">0</span>
+        </div>
+        <button class="icon-btn" id="btn-settings" aria-label="設定">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="3.2"/>
+            <path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="upper">
+        <div class="sprite-box partner-sprite" id="p-sprite"><img alt=""></div>
+        <div class="info-col">
+          <div class="partner-id">
+            <span class="chip" id="p-element">—</span>
+            <b id="p-name">—</b>
+            <span class="lv" id="p-level">Lv.5</span>
+          </div>
+          <div class="stats" id="stats"></div>
+        </div>
+      </div>
+
+      <div class="lower">
+        <div class="mini-card">
+          <div class="row"><span>圖鑑</span><b id="mini-dex">0 / 25</b></div>
+          <div class="row"><span>持有精靈</span><b id="mini-owned">1</b></div>
+          <div class="row"><span>完成任務</span><b id="mini-quest">0</b></div>
+        </div>
+        <nav class="menu" id="menu">
+          <button data-menu="world">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.4 4.8-4.8 2.4 2.4-4.8z"/></svg>
+            <span>異世界</span>
+          </button>
+          <button data-menu="box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.2 7.4h17.6V20H3.2z"/><path d="M3.2 7.4l1.9-3.4h13.8l1.9 3.4"/><path d="M12 7.4V20"/></svg>
+            <span>收集盒</span>
+          </button>
+          <button data-menu="items">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 9.2h8l2.2 9.4a1.4 1.4 0 0 1-1.4 1.8H7.2a1.4 1.4 0 0 1-1.4-1.8z"/><path d="M9.2 9.2V6.4a2.8 2.8 0 0 1 5.6 0v2.8"/></svg>
+            <span>道具</span>
+          </button>
+          <button data-menu="shop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.4 9.4h17.2V20H3.4z"/><path d="M2.6 9.4l2-5h14.8l2 5"/><path d="M9.4 20v-5.6h5.2V20"/></svg>
+            <span>商店</span>
+          </button>
+          <button data-menu="dex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.4 5.2A2.4 2.4 0 0 1 6.8 2.8h12.4V21H6.8a2.4 2.4 0 0 1-2.4-2.4z"/><path d="M8.4 7.6h7M8.4 11.6h5"/></svg>
+            <span>圖鑑</span>
+          </button>
+          <button data-menu="quests">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3.4h12v17.2H6z"/><path d="M9 8.4h6M9 12.4h6M9 16.4h3.6"/></svg>
+            <span>任務</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ========== 底部面板 ========== -->
+    <div class="sheet" id="sheet">
+      <div class="sheet-mask" data-action="close"></div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="sheet-title">—</h2>
+          <button class="panel-close" data-action="close">✕</button>
+        </div>
+        <div class="panel-body" id="sheet-body"></div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   異世界精靈 Monster World — v0.1
+   本版範圍：起始畫面 / 主角選擇 / 拍檔選擇 / 主介面 /
+             設定（重設資料）/ 收集盒 / 圖鑑 / 自動存檔
+   ============================================================ */
+
+/* ---------- 0. 可調參數 ---------- */
+const CONFIG = {
+  VERSION:'0.1.0',
+  SAVE_KEY:'monsterworld.save.v1',
+  START_COINS:1000,      // 新遊戲初始金幣
+  START_LEVEL:5,         // 拍檔初始等級
+  STAT_GROWTH:0.02,      // 每升一級，能力值增加 2%（以形態基礎值計算）
+  STAT_SCALE:620,        // 能力條滿格對應值（純顯示）
+  DEX_TOTAL:25           // 圖鑑總數（精靈家族）
+};
+
+/* ---------- 1. 素材路徑 ---------- */
+const REPO = 'https://raw.githubusercontent.com/henryleung0822-oss/MonsterWorld/main/';
+const BG = {
+  opening: REPO + 'background/openning.jpg',      // 注意：檔名為 openning（雙 n）
+  boy:     REPO + 'background/background_boy.jpg',
+  girl:    REPO + 'background/background_girl.jpg'
+};
+const monImg = id => REPO + 'monster/' + id + '.png';
+
+/* ---------- 2. 精靈資料（來源：monster/monster data.xlsx） ---------- */
+const ELEMENTS = {
+  fire : {key:'fire' , name:'火', c1:'#ff8a4a'},
+  water: {key:'water', name:'水', c1:'#4aa8ff'},
+  wood : {key:'wood' , name:'木', c1:'#4ad48a'},
+  metal: {key:'metal', name:'金', c1:'#ffd24a'},
+  earth: {key:'earth', name:'土', c1:'#c08a5a'}
+};
+
+// forms[].evo = 到達該等級時進化成下一個形態
+const DEX = [
+  { key:'monster_01', element:'fire', forms:[
+    {id:'monster_01_a', name:'小火龍', hp:290, atk:295, def:280, spd:290, charm:270, evo:20},
+    {id:'monster_01_b', name:'火恐龍', hp:380, atk:390, def:390, spd:385, charm:380, evo:45},
+    {id:'monster_01_c', name:'噴火龍', hp:485, atk:495, def:485, spd:490, charm:470, evo:null}
+  ]},
+  { key:'monster_02', element:'water', forms:[
+    {id:'monster_02_a', name:'小海龍', hp:285, atk:275, def:295, spd:285, charm:285, evo:20},
+    {id:'monster_02_b', name:'海龍',   hp:390, atk:380, def:385, spd:380, charm:385, evo:45},
+    {id:'monster_02_c', name:'海嘯龍', hp:485, atk:475, def:495, spd:485, charm:485, evo:null}
+  ]},
+  { key:'monster_03', element:'wood', forms:[
+    {id:'monster_03_a', name:'小葉龍', hp:295, atk:275, def:290, spd:280, charm:285, evo:20},
+    {id:'monster_03_b', name:'楓葉龍', hp:395, atk:375, def:390, spd:380, charm:385, evo:45},
+    {id:'monster_03_c', name:'落葉龍', hp:495, atk:475, def:490, spd:480, charm:485, evo:null}
+  ]},
+  { key:'monster_04', element:'metal', forms:[
+    {id:'monster_04_a', name:'金銀龍', hp:480, atk:485, def:480, spd:485, charm:495, evo:null}
+  ]},
+  { key:'monster_05', element:'earth', forms:[
+    {id:'monster_05_a', name:'土匪龍', hp:475, atk:490, def:490, spd:485, charm:485, evo:null}
+  ]}
+];
+const DEX_MAP = Object.fromEntries(DEX.map(f => [f.key, f]));
+
+// 招式（來源：fire_skills 工作表；其他屬性尚未提供）
+const SKILLS = {
+  f_01:{id:'f_01', name:'噴火',   power:50, acc:100, effect:'沒有', element:'fire'},
+  f_02:{id:'f_02', name:'火龍捲', power:70, acc:90,  effect:'沒有', element:'fire'}
+};
+const ELEMENT_SKILLS = { fire:['f_01','f_02'] };
+
+const STARTERS = ['monster_01','monster_02','monster_03'];
+
+/* ---------- 3. 工具 ---------- */
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const nf = n => Number(n).toLocaleString('en-US');
+
+function toast(msg, ms){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('on'), ms || 1600);
+}
+
+/* ---------- 4. 存檔層 ---------- */
+let storageOK = true;
+let S = null;   // 全域存檔狀態
+
+function loadSave(){
+  try {
+    const raw = localStorage.getItem(CONFIG.SAVE_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== 'object' || !data.monsters) return null;
+    return migrate(data);
+  } catch(e){
+    console.warn('讀取存檔失敗', e);
+    return null;
+  }
+}
+
+// 預留給後續版本調整存檔結構
+function migrate(data){
+  data.v = data.v || 1;
+  data.items = data.items || {};
+  data.quests = data.quests || {done:{}};
+  data.dexSeen = data.dexSeen || {};
+  data.dexCaught = data.dexCaught || {};
+  data.stats = data.stats || {battles:0, wins:0};
+  return data;
+}
+
+function save(){
+  if (!S) return;
+  S.updatedAt = Date.now();
+  try {
+    localStorage.setItem(CONFIG.SAVE_KEY, JSON.stringify(S));
+  } catch(e){
+    if (storageOK){
+      storageOK = false;
+      toast('瀏覽器儲存空間不可用，本局進度不會保留');
+    }
+  }
+}
+
+function clearSave(){
+  try { localStorage.removeItem(CONFIG.SAVE_KEY); } catch(e){}
+}
+
+function uid(){
+  return 'm_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+}
+
+/* ---------- 5. 遊戲資料運算 ---------- */
+function familyOf(key){ return DEX_MAP[key] || null; }
+
+function partnerMonster(){
+  if (!S) return null;
+  return S.monsters.find(m => m.uid === S.partnerUid) || null;
+}
+
+// 依等級決定目前形態索引
+function formIndexOf(fam, level){
+  let i = 0;
+  while (i < fam.forms.length - 1 && level >= fam.forms[i].evo) i++;
+  return i;
+}
+
+function statValue(base, level){
+  return Math.round(base * (1 + (level - 1) * CONFIG.STAT_GROWTH));
+}
+
+// 取得夥伴的完整呈現資料
+function describe(mon){
+  const fam = familyOf(mon.dex);
+  if (!fam) return null;
+  const fi   = formIndexOf(fam, mon.level);
+  const form = fam.forms[fi];
+  const st = {
+    hp:    statValue(form.hp,    mon.level),
+    atk:   statValue(form.atk,   mon.level),
+    def:   statValue(form.def,   mon.level),
+    spd:   statValue(form.spd,   mon.level),
+    charm: statValue(form.charm, mon.level)
+  };
+  return {
+    fam, form, formIndex:fi,
+    element: ELEMENTS[fam.element],
+    stats: st,
+    avg: Math.round((st.hp + st.atk + st.def + st.spd + st.charm) / 5),
+    nextEvo: (fi < fam.forms.length - 1) ? {level:form.evo, form:fam.forms[fi+1]} : null
+  };
+}
+
+const STAT_DEFS = [
+  ['hp','生命','linear-gradient(90deg,#4ade80,#22c55e)'],
+  ['atk','攻擊','linear-gradient(90deg,#ff9a6b,#ff5252)'],
+  ['def','防禦','linear-gradient(90deg,#7fb8ff,#3b82f6)'],
+  ['spd','速度','linear-gradient(90deg,#ffd76a,#f59e0b)'],
+  ['charm','吸引','linear-gradient(90deg,#f8a4d0,#ec4899)']
+];
+
+function dexProgress(){
+  const caught = Object.keys(S.dexCaught || {}).length;
+  return caught + ' / ' + CONFIG.DEX_TOTAL;
+}
+
+/* ---------- 6. 畫面切換 ---------- */
+let currentScreen = 's-title';
+
+function go(id){
+  $$('.screen').forEach(el => el.classList.toggle('on', el.id === id));
+  currentScreen = id;
+}
+
+function setBg(el, url){
+  if (el) el.style.backgroundImage = 'url("' + url + '")';
+}
+
+function initBackgrounds(){
+  $$('[data-bg]').forEach(el => {
+    const key = el.dataset.bg;
+    if (key === 'opening') setBg(el, BG.opening);
+    if (key === 'boy')     setBg(el, BG.boy);
+    if (key === 'girl')    setBg(el, BG.girl);
+  });
+}
+
+/* ---------- 7. 起始畫面 ---------- */
+function renderTitle(){
+  const saved = loadSave();
+  const btnNew = $('#btn-new');
+  const btnCon = $('#btn-continue');
+
+  if (saved){
+    S = saved;
+    btnNew.textContent = '重新開始';
+    btnCon.hidden = false;
+    btnCon.textContent = '繼續冒險';
+  } else {
+    S = null;
+    btnNew.textContent = '開始新冒險';
+    btnCon.hidden = true;
+  }
+  go('s-title');
+}
+
+/* ---------- 8. 主角選擇 ---------- */
+let pendingGender = null;
+
+function renderGender(){
+  pendingGender = null;
+  $('#btn-gender-next').disabled = true;
+  $$('.gender-card').forEach(c => c.classList.remove('sel'));
+  go('s-gender');
+}
+
+$$('.gender-card').forEach(card => {
+  card.addEventListener('click', () => {
+    pendingGender = card.dataset.gender;
+    $$('.gender-card').forEach(c => c.classList.toggle('sel', c === card));
+    $('#btn-gender-next').disabled = false;
+  });
+});
+
+$('#btn-gender-next').addEventListener('click', () => {
+  if (!pendingGender) return;
+  renderPartnerSelect();
+});
+
+/* ---------- 9. 拍檔選擇 ---------- */
+let pendingPartner = null;
+
+function miniBars(desc){
+  return '<div class="mini-bars">' + STAT_DEFS.map(([k,label,grad]) => {
+    const v = desc.stats[k];
+    const w = clamp(v / CONFIG.STAT_SCALE * 100, 6, 100);
+    return '<div><i><b style="width:' + w + '%;background:' + grad + '"></b></i>'
+         + '<strong>' + v + '</strong><em>' + label + '</em></div>';
+  }).join('') + '</div>';
+}
+
+function renderPartnerSelect(){
+  pendingPartner = null;
+  $('#btn-partner-start').disabled = true;
+
+  const list = $('#partner-list');
+  list.innerHTML = STARTERS.map(key => {
+    const fam  = familyOf(key);
+    const mon  = {dex:key, level:CONFIG.START_LEVEL};
+    const desc = describe(mon);
+    return '<button class="mon-card" data-key="' + key + '">'
+      + '<div class="sprite-box" style="width:calc(var(--u)*17);height:calc(var(--u)*17)">'
+      +   '<img src="' + monImg(desc.form.id) + '" alt="" onerror="spriteErr(this)">'
+      + '</div>'
+      + '<div class="mon-info">'
+      +   '<div class="mon-line1">'
+      +     '<span class="chip" style="--c1:' + desc.element.c1 + '">' + desc.element.name + '</span>'
+      +     '<span class="mon-name">' + desc.form.name + '</span>'
+      +     '<span class="mon-lv">Lv.' + CONFIG.START_LEVEL + '</span>'
+      +   '</div>'
+      +   miniBars(desc)
+      +   '<div class="avg-tag">五項平均 ' + desc.avg + '・Lv.' + desc.form.evo + ' 進化</div>'
+      + '</div>'
+      + '</button>';
+  }).join('');
+
+  list.querySelectorAll('.mon-card').forEach(card => {
+    card.addEventListener('click', () => {
+      pendingPartner = card.dataset.key;
+      list.querySelectorAll('.mon-card').forEach(c => c.classList.toggle('sel', c === card));
+      $('#btn-partner-start').disabled = false;
+    });
+  });
+
+  go('s-partner');
+}
+
+$('#btn-partner-start').addEventListener('click', () => {
+  if (!pendingPartner) return;
+  startNewGame(pendingGender, pendingPartner);
+});
+
+/* ---------- 10. 建立新存檔 ---------- */
+function startNewGame(gender, familyKey){
+  const id = uid();
+  const mon = {uid:id, dex:familyKey, level:CONFIG.START_LEVEL, exp:0, caughtAt:Date.now()};
+  S = {
+    v:1,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    player: {gender: gender, coins: CONFIG.START_COINS},
+    monsters: [mon],
+    partnerUid: id,
+    dexSeen:   {[familyKey]: true},
+    dexCaught: {[familyKey]: true},
+    items:  {},
+    quests: {done:{}},
+    stats:  {battles:0, wins:0}
+  };
+  save();
+  renderMain();
+  go('s-main');
+  toast('冒險開始！');
+}
+
+/* ---------- 11. 主介面 ---------- */
+function renderMain(){
+  if (!S) return;
+  const mon = partnerMonster();
+  const desc = describe(mon);
+
+  // 背景依主角性別
+  setBg($('#main-bg'), S.player.gender === 'girl' ? BG.girl : BG.boy);
+
+  // 金幣
+  $('#coins').textContent = nf(S.player.coins);
+
+  // 夥伴
+  const img = $('#p-sprite img');
+  img.src = monImg(desc.form.id);
+  $('#p-sprite').classList.remove('miss');
+
+  const chip = $('#p-element');
+  chip.textContent = desc.element.name;
+  chip.style.setProperty('--c1', desc.element.c1);
+
+  $('#p-name').textContent  = desc.form.name;
+  $('#p-level').textContent = 'Lv.' + mon.level;
+
+  // 能力值
+  $('#stats').innerHTML = STAT_DEFS.map(([k,label,grad]) => {
+    const v = desc.stats[k];
+    const w = clamp(v / CONFIG.STAT_SCALE * 100, 4, 100);
+    return '<div class="stat"><span class="sl">' + label + '</span>'
+         + '<div class="bar"><i style="width:' + w + '%;background:' + grad + '"></i></div>'
+         + '<b>' + v + '</b></div>';
+  }).join('');
+
+  // 左下摘要
+  $('#mini-dex').textContent   = dexProgress();
+  $('#mini-owned').textContent = S.monsters.length;
+  $('#mini-quest').textContent = Object.keys(S.quests.done || {}).length;
+}
+
+/* ---------- 12. 底部面板 ---------- */
+const sheet = $('#sheet');
+
+function openSheet(title, html){
+  $('#sheet-title').textContent = title;
+  $('#sheet-body').innerHTML = html;
+  $('#sheet-body').scrollTop = 0;
+  sheet.classList.add('on');
+}
+function closeSheet(){ sheet.classList.remove('on'); }
+
+sheet.addEventListener('click', e => {
+  const act = e.target.closest('[data-action]');
+  if (!act) return;
+  const a = act.dataset.action;
+  if (a === 'close') closeSheet();
+  if (a === 'reset-ask')     showResetConfirm();
+  if (a === 'reset-cancel')  hideResetConfirm();
+  if (a === 'reset-confirm') doReset();
+});
+
+/* ---------- 13. 設定 ---------- */
+function renderSettings(){
+  const t = S ? new Date(S.updatedAt) : null;
+  const when = t ? t.toLocaleString('zh-HK', {hour12:false}) : '—';
+  openSheet('設定', ''
+    + '<div class="info-row"><span>存檔狀態</span><b>' + (storageOK ? '自動儲存中' : '無法儲存') + '</b></div>'
+    + '<div class="info-row"><span>最後儲存</span><b>' + when + '</b></div>'
+    + '<div class="info-row"><span>遊戲版本</span><b>v' + CONFIG.VERSION + '</b></div>'
+    + '<button class="btn danger" data-action="reset-ask">重設資料</button>'
+    + '<button class="btn ghost" data-action="close">返回</button>'
+    + '<div id="reset-slot"></div>'
+  );
+}
+
+function showResetConfirm(){
+  const slot = $('#reset-slot');
+  if (!slot || slot.dataset.on) return;
+  slot.dataset.on = '1';
+  slot.innerHTML = '<div class="confirm">'
+    + '<p>確定要清除所有遊戲資料嗎？<br>金幣、精靈、道具、任務紀錄都會一併刪除，且無法復原。</p>'
+    + '<div class="acts">'
+    +   '<button class="btn ghost small" data-action="reset-cancel">取消</button>'
+    +   '<button class="btn danger small" data-action="reset-confirm">確定重設</button>'
+    + '</div></div>';
+}
+
+function hideResetConfirm(){
+  const slot = $('#reset-slot');
+  if (!slot) return;
+  slot.innerHTML = '';
+  delete slot.dataset.on;
+}
+
+function doReset(){
+  clearSave();
+  S = null;
+  closeSheet();
+  toast('資料已清除');
+  renderTitle();
+}
+
+$('#btn-settings').addEventListener('click', renderSettings);
+
+/* ---------- 14. 選單 ---------- */
+$('#menu').addEventListener('click', e => {
+  const btn = e.target.closest('[data-menu]');
+  if (!btn) return;
+  const key = btn.dataset.menu;
+  if (key === 'box')  return renderBox();
+  if (key === 'dex')  return renderDex();
+  return renderComingSoon(key);
+});
+
+const MENU_META = {
+  world : {title:'異世界', lines:['探索地圖、遭遇野生精靈與限時出招對戰，將在下一階段加入。'],
+           todo:['關卡與路線地圖','限時出招戰鬥系統','屬性相剋與招式命中']},
+  items : {title:'道具',   lines:['道具欄位已建立，等商店上線後即可購買與使用。'],
+           todo:['精靈球、藥水、進化石','背包分類與使用流程']},
+  shop  : {title:'商店',   lines:['以金幣兌換道具的商店介面，將在道具系統之後加入。'],
+           todo:['商品列表與價格','購買與金幣扣除','每日刷新']},
+  quests: {title:'任務',   lines:['任務系統會記錄主線與每日任務的完成狀態。'],
+           todo:['主線任務','每日任務與獎勵','任務進度追蹤']}
+};
+
+function renderComingSoon(key){
+  const m = MENU_META[key];
+  if (!m) return;
+  openSheet(m.title, ''
+    + '<div class="note">' + m.lines.join('<br>') + '</div>'
+    + '<div class="info-row"><span>即將加入</span><b></b></div>'
+    + '<div class="note">' + m.todo.map(x => '・' + x).join('<br>') + '</div>'
+  );
+}
+
+/* ---------- 15. 收集盒 ---------- */
+function renderBox(){
+  const cards = S.monsters.map(m => {
+    const desc = describe(m);
+    if (!desc) return '';
+    const isPartner = m.uid === S.partnerUid;
+    return '<div class="mon-card">'
+      + '<div class="sprite-box" style="width:calc(var(--u)*15);height:calc(var(--u)*15)">'
+      +   '<img src="' + monImg(desc.form.id) + '" alt="" onerror="spriteErr(this)">'
+      + '</div>'
+      + '<div class="mon-info">'
+      +   '<div class="mon-line1">'
+      +     '<span class="chip" style="--c1:' + desc.element.c1 + '">' + desc.element.name + '</span>'
+      +     '<span class="mon-name">' + desc.form.name + '</span>'
+      +     '<span class="mon-lv">Lv.' + m.level + (isPartner ? '・夥伴' : '') + '</span>'
+      +   '</div>'
+      +   miniBars(desc)
+      + '</div></div>';
+  }).join('');
+
+  openSheet('收集盒（' + S.monsters.length + '）', ''
+    + '<div class="note">這裡列出你擁有的所有精靈。收服新精靈後會自動出現在此。</div>'
+    + '<div class="list">' + cards + '</div>'
+  );
+}
+
+/* ---------- 16. 圖鑑 ---------- */
+function renderDex(){
+  const cells = [];
+  for (let i = 1; i <= CONFIG.DEX_TOTAL; i++){
+    const no = String(i).padStart(2,'0');
+    const key = 'monster_' + no;
+    const fam = familyOf(key);
+    const caught = !!(S.dexCaught && S.dexCaught[key]);
+    const known  = !!fam;
+
+    if (known && caught){
+      const desc = describe({dex:key, level:S.partnerUid && partnerMonster() && partnerMonster().dex === key
+        ? partnerMonster().level : 1});
+      cells.push('<div class="dex-cell caught">'
+        + '<span class="badge">✓</span>'
+        + '<div class="sprite-box sb"><img src="' + monImg(desc.form.id) + '" alt="" onerror="spriteErr(this)"></div>'
+        + '<span>' + desc.form.name + '</span></div>');
+    } else {
+      cells.push('<div class="dex-cell locked">'
+        + '<div class="sprite-box sb"><img src="' + monImg(key + '_a') + '" alt="" onerror="spriteErr(this)"></div>'
+        + '<span>？？？</span></div>');
+    }
+  }
+  openSheet('圖鑑（' + dexProgress() + '）', ''
+    + '<div class="note">灰階剪影代表尚未遇見的精靈。編號 ' + CONFIG.DEX_TOTAL + ' 個家族中有 '
+    + DEX.length + ' 個已建檔。</div>'
+    + '<div class="dex-grid">' + cells.join('') + '</div>'
+  );
+}
+
+/* ---------- 17. 圖片載入失敗的替代顯示 ---------- */
+window.spriteErr = function(img){
+  const box = img.closest('.sprite-box');
+  if (box) box.classList.add('miss');
+};
+
+/* ---------- 18. 尺寸：維持 9:16 ---------- */
+const stage = $('#stage');
+function fitStage(){
+  // 用可見視窗尺寸，避免行動瀏覽器工具列造成溢出
+  const vw = document.documentElement.clientWidth  || window.innerWidth;
+  const vh = document.documentElement.clientHeight || window.innerHeight;
+  const desktop = vw > 700;
+  const pad = desktop ? 0.94 : 1;
+
+  let h = vh * pad;
+  let w = h * 9 / 16;
+  if (w > vw * pad){ w = vw * pad; h = w * 16 / 9; }
+
+  w = Math.floor(w); h = Math.floor(h);
+  stage.style.width  = w + 'px';
+  stage.style.height = h + 'px';
+  stage.style.setProperty('--u', (w / 100) + 'px');
+  stage.style.borderRadius = desktop ? Math.round(w * 0.022) + 'px' : '0';
+}
+window.addEventListener('resize', fitStage);
+window.addEventListener('orientationchange', () => setTimeout(fitStage, 120));
+
+/* ---------- 19. 啟動 ---------- */
+$('#btn-new').addEventListener('click', () => {
+  const exists = loadSave();
+  if (exists){
+    // 已有存檔時，避免誤觸覆蓋
+    openSheet('開始新的冒險？', ''
+      + '<div class="note">目前的存檔會被新的冒險覆蓋，現有金幣與精靈都會消失。</div>'
+      + '<button class="btn danger" id="btn-new-confirm">確定重新開始</button>'
+      + '<button class="btn ghost" data-action="close">返回</button>'
+    );
+    $('#btn-new-confirm').addEventListener('click', () => {
+      closeSheet();
+      clearSave();
+      S = null;
+      renderGender();
+    });
+  } else {
+    renderGender();
+  }
+});
+
+$('#btn-continue').addEventListener('click', () => {
+  const saved = loadSave();
+  if (!saved){ toast('找不到存檔'); renderTitle(); return; }
+  S = saved;
+  renderMain();
+  go('s-main');
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') save();
+});
+window.addEventListener('pagehide', save);
+
+// 預先載入夥伴圖，讓選擇畫面不必等
+function preload(){
+  [BG.opening, BG.boy, BG.girl,
+   monImg('monster_01_a'), monImg('monster_02_a'), monImg('monster_03_a')
+  ].forEach(src => { const i = new Image(); i.src = src; });
+}
+
+(function init(){
+  fitStage();
+  initBackgrounds();
+  preload();
+  renderTitle();
+})();
+</script>
+</body>
+</html>
