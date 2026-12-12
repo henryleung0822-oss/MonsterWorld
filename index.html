@@ -104,6 +104,23 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .gender-card.sel{border-color:#f7a93f;transform:translateY(calc(var(--u)*-1));
   box-shadow:0 calc(var(--u)*1.4) calc(var(--u)*4) rgba(226,158,58,.30)}
 
+/* 名稱輸入 */
+.name-field{position:relative;background:rgba(255,255,255,.94);
+  border:2px solid rgba(255,255,255,.98);border-radius:calc(var(--u)*3);
+  padding:calc(var(--u)*2.6) calc(var(--u)*3.2);
+  box-shadow:0 calc(var(--u)*.9) calc(var(--u)*2.6) rgba(45,66,95,.12)}
+.name-field label{display:block;font-size:calc(var(--u)*2.8);font-weight:800;
+  color:#54687f;letter-spacing:.06em;margin-bottom:calc(var(--u)*1.2)}
+.name-input{width:100%;height:calc(var(--u)*8.4);padding:0 calc(var(--u)*2.6);
+  border-radius:calc(var(--u)*2.2);border:1.5px solid rgba(90,125,165,.30);
+  background:#f7fafd;font-family:inherit;font-size:calc(var(--u)*4.2);font-weight:700;
+  color:#1f2d3d;outline:none;transition:border-color .2s,box-shadow .2s}
+.name-input::placeholder{color:#9aabbd;font-weight:600}
+.name-input:focus{border-color:#54a8f0;background:#fff;
+  box-shadow:0 0 0 calc(var(--u)*.8) rgba(84,168,240,.16)}
+.name-input:disabled{background:#eef2f7;color:#a8b6c6;border-color:rgba(90,125,165,.16)}
+.name-hint{margin:calc(var(--u)*1.4) 0 0;font-size:calc(var(--u)*2.6);color:#7f90a3;line-height:1.5}
+
 /* 夥伴卡 */
 .mon-card{display:flex;gap:calc(var(--u)*3);align-items:center;
   padding:calc(var(--u)*2.6) calc(var(--u)*3);border-radius:calc(var(--u)*3.2);
@@ -181,6 +198,17 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   background:rgba(255,255,255,.95);padding:calc(var(--u)*.3) calc(var(--u)*1.4);
   border-radius:999px;border:1px solid rgba(226,158,58,.36);white-space:nowrap}
 
+/* 名稱下方的經驗值進度 */
+.exp-row{display:flex;align-items:center;gap:calc(var(--u)*1.4)}
+.exp-bar{flex:1;height:calc(var(--u)*2.4);border-radius:999px;overflow:hidden;
+  background:rgba(78,105,140,.16);box-shadow:inset 0 1px 2px rgba(52,78,112,.10)}
+.exp-bar>i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#7cc4ff,#3b82f6);
+  transition:width .45s cubic-bezier(.2,.9,.3,1)}
+.exp-text{font-size:calc(var(--u)*2.3);font-weight:700;color:#4a6280;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  text-shadow:0 1px 2px rgba(255,255,255,.95)}
+
 .stats{width:100%;
   padding:calc(var(--u)*2.4) calc(var(--u)*2.6);border-radius:calc(var(--u)*2.4);
   background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);
@@ -204,6 +232,16 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   box-shadow:0 calc(var(--u)*.7) calc(var(--u)*2) rgba(52,78,112,.10);
   padding:calc(var(--u)*2) calc(var(--u)*2.2);
   display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.mini-card .who{display:flex;align-items:center;gap:calc(var(--u)*1.6);
+  padding-bottom:calc(var(--u)*1.2);margin-bottom:calc(var(--u)*.4);
+  border-bottom:1px solid rgba(78,105,140,.14)}
+.mini-card .who-ico{flex:0 0 auto;width:calc(var(--u)*5.8);height:calc(var(--u)*5.8);
+  border-radius:50%;display:grid;place-items:center;
+  font-size:calc(var(--u)*2.8);font-weight:800;color:#fff;letter-spacing:.02em;
+  background:linear-gradient(150deg,#8fc0f2,#5a9be0)}
+.mini-card .who b{font-size:calc(var(--u)*3.1);font-weight:800;color:#233346;
+  max-width:calc(var(--u)*19);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 .mini-card .row{display:flex;justify-content:space-between;align-items:baseline;
   font-size:calc(var(--u)*2.4);color:#78899c}
 .mini-card .row b{font-size:calc(var(--u)*2.8);color:#28384a;
@@ -253,6 +291,35 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .panel-body{padding:calc(var(--u)*3.4) calc(var(--u)*5) calc(var(--u)*6);
   overflow-y:auto;display:flex;flex-direction:column;gap:calc(var(--u)*2.6)}
 
+/* 精靈詳情 */
+.detail-hero{display:flex;align-items:center;gap:calc(var(--u)*3);
+  padding:calc(var(--u)*2.4);border-radius:calc(var(--u)*3);
+  background:linear-gradient(160deg,#ffffff,#f2f7fd);
+  border:1px solid rgba(120,160,210,.18)}
+.detail-id{display:flex;flex-direction:column;gap:calc(var(--u)*1);min-width:0}
+.detail-name{font-size:calc(var(--u)*5.2);font-weight:800;color:#1f2d3d;letter-spacing:.02em}
+.detail-sub{font-size:calc(var(--u)*2.6);color:#8496a9}
+.sec-title{font-size:calc(var(--u)*3.2);font-weight:800;color:#3d5168;
+  letter-spacing:.08em;margin-top:calc(var(--u)*1);
+  padding-bottom:calc(var(--u)*1);border-bottom:1px solid rgba(78,105,140,.14)}
+.skill-row{padding:calc(var(--u)*2) calc(var(--u)*2.4);border-radius:calc(var(--u)*2.2);
+  background:rgba(96,130,170,.07);border-left:3px solid rgba(96,150,215,.62)}
+.skill-top{display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*2)}
+.skill-row.locked{opacity:.62;border-left-color:rgba(150,168,190,.55);
+  background:rgba(120,140,165,.06)}
+.skill-row.locked .skill-top b{color:#7c8b9c;font-weight:700}
+.skill-row.equipped{border-left-color:rgba(66,160,110,.85);background:rgba(70,200,120,.10)}
+.skill-lock{display:inline-block;margin-left:calc(var(--u)*1.2);padding:.2em .6em;
+  border-radius:calc(var(--u)*1.4);background:rgba(120,140,165,.16);
+  color:#6b7d91;font-size:.62em;font-weight:700;vertical-align:middle}
+.skill-slot{display:inline-block;margin-left:calc(var(--u)*1.2);padding:.2em .6em;
+  border-radius:calc(var(--u)*1.4);background:rgba(78,105,140,.12);
+  color:#54687f;font-size:.62em;font-weight:700;vertical-align:middle}
+.skill-top b{font-size:calc(var(--u)*3.3);font-weight:800;color:#22303f}
+.skill-pow{font-size:calc(var(--u)*2.6);color:#6b8299;font-variant-numeric:tabular-nums;white-space:nowrap}
+.skill-row em{display:block;font-style:normal;font-size:calc(var(--u)*2.5);color:#8496a9;
+  margin-top:calc(var(--u)*.6)}
+
 .info-row{display:flex;justify-content:space-between;align-items:center;
   font-size:calc(var(--u)*3.3);color:#68798c;
   padding:calc(var(--u)*1) 0}
@@ -270,9 +337,13 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   background:rgba(255,255,255,.9);border:1px solid rgba(78,105,140,.13);
   display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.5)}
 .dex-cell .sb{width:100%;aspect-ratio:1;height:auto}
-.dex-cell.locked .sb img{filter:brightness(0) saturate(0);opacity:.22}
+.dex-cell .qm{display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+  font-size:calc(var(--u)*7);font-weight:800;color:#c3cfdd;
+  background:rgba(120,140,165,.10);border-radius:calc(var(--u)*1.6)}
 .dex-cell span{font-size:calc(var(--u)*2.3);text-align:center;color:#8496a9;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dex-cell em{font-style:normal;font-size:calc(var(--u)*1.9);text-align:center;
+  color:var(--c1);font-weight:700;opacity:.9}
 .dex-cell.caught{border-color:rgba(52,180,110,.45);background:rgba(70,200,120,.12)}
 .dex-cell.caught span{color:#1f7a4d;font-weight:700}
 .badge{position:absolute;top:calc(var(--u)*.8);right:calc(var(--u)*.8);
@@ -329,6 +400,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
             <div class="ph" data-bg="girl"></div><span>女主角</span>
           </button>
         </div>
+        <div class="name-field">
+          <label for="name-input">你的名字</label>
+          <input id="name-input" class="name-input" type="text" maxlength="8"
+                 autocomplete="off" spellcheck="false" placeholder="輸入主角名稱">
+          <p class="name-hint" id="name-hint">請先選擇主角身份。</p>
+        </div>
       </div>
       <div class="pick-foot">
         <button class="btn primary" id="btn-gender-next" disabled>下一步</button>
@@ -375,12 +452,20 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
             <b id="p-name">—</b>
             <span class="lv" id="p-level">Lv.5</span>
           </div>
+          <div class="exp-row">
+            <div class="exp-bar"><i id="p-expbar"></i></div>
+            <span id="p-exptext" class="exp-text">EXP 0 / 0</span>
+          </div>
           <div class="stats" id="stats"></div>
         </div>
       </div>
 
       <div class="lower">
         <div class="mini-card">
+          <div class="who">
+            <span class="who-ico" id="mini-avatar">—</span>
+            <b id="mini-name">—</b>
+          </div>
           <div class="row"><span>圖鑑</span><b id="mini-dex">0 / 25</b></div>
           <div class="row"><span>持有精靈</span><b id="mini-owned">1</b></div>
           <div class="row"><span>完成任務</span><b id="mini-quest">0</b></div>
@@ -390,6 +475,14 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.4 4.8-4.8 2.4 2.4-4.8z"/></svg>
             <span>異世界</span>
+          </button>
+          <button data-menu="training">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.6 6.6l10.8 10.8M4.6 4.6l2 2M17.4 17.4l2 2"/>
+              <path d="M3.4 8.6l5.2-5.2 2.4 2.4-5.2 5.2z"/>
+              <path d="M13 15l5.2-5.2 2.4 2.4-5.2 5.2z"/>
+              <path d="M9 15l-4 6M15 9l4-6"/></svg>
+            <span>訓練所</span>
           </button>
           <button data-menu="box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -450,9 +543,11 @@ const CONFIG = {
   SAVE_KEY:'monsterworld.save.v1',
   START_COINS:1000,      // 新遊戲初始金幣
   START_LEVEL:5,         // 拍檔初始等級
-  STAT_GROWTH:0.02,      // 每升一級，能力值增加 2%（以形態基礎值計算）
-  STAT_SCALE:620,        // 能力條滿格對應值（純顯示）
-  DEX_TOTAL:25           // 圖鑑總數（精靈家族）
+  STAT_GROWTH:0.02,      // （已停用，保留相容）舊版每級成長率
+  STAT_JITTER:5,         // 能力值隨機值範圍：-5 ~ +5（四捨五入時 ±5 已足夠觸發進位變化）
+  STAT_SCALE:500,        // 參考值：最大能力值的理論上限（純顯示用）
+  STAT_PEAK:505,         // 能力條滿格對應值（最大值 500 再計入 +5 隨機值）
+  DEX_TOTAL:25           // 圖片編號上限（實際圖鑑格數以進化階段計算）
 };
 
 /* ---------- 1. 素材路徑 ---------- */
@@ -473,38 +568,120 @@ const ELEMENTS = {
   earth: {key:'earth', name:'土', c1:'#c08a5a'}
 };
 
+// max*：該形態的最大能力值（來源：monster data.xlsx）
+// 實際能力值 = (最大值 + 隨機值) × 等級 ÷ 100，四捨五入；隨機值 −5 ~ +5
 // forms[].evo = 到達該等級時進化成下一個形態
 const DEX = [
   { key:'monster_01', element:'fire', forms:[
-    {id:'monster_01_a', name:'小火龍', hp:290, atk:295, def:280, spd:290, charm:270, evo:20},
-    {id:'monster_01_b', name:'火恐龍', hp:380, atk:390, def:390, spd:385, charm:380, evo:45},
-    {id:'monster_01_c', name:'噴火龍', hp:485, atk:495, def:485, spd:490, charm:470, evo:null}
+    {id:'monster_01_a', name:'小火龍', avg:275, max:{hp:280,atk:285,def:270,spd:280,charm:260}, evo:20},
+    {id:'monster_01_b', name:'火恐龍', avg:375, max:{hp:370,atk:380,def:380,spd:375,charm:370}, evo:45},
+    {id:'monster_01_c', name:'噴火龍', avg:475, max:{hp:475,atk:485,def:475,spd:480,charm:460}, evo:null}
   ]},
   { key:'monster_02', element:'water', forms:[
-    {id:'monster_02_a', name:'小海龍', hp:285, atk:275, def:295, spd:285, charm:285, evo:20},
-    {id:'monster_02_b', name:'海龍',   hp:390, atk:380, def:385, spd:380, charm:385, evo:45},
-    {id:'monster_02_c', name:'海嘯龍', hp:485, atk:475, def:495, spd:485, charm:485, evo:null}
+    {id:'monster_02_a', name:'小海龍', avg:275, max:{hp:275,atk:265,def:285,spd:275,charm:275}, evo:20},
+    {id:'monster_02_b', name:'海龍',   avg:374, max:{hp:380,atk:370,def:375,spd:370,charm:375}, evo:45},
+    {id:'monster_02_c', name:'海嘯龍', avg:475, max:{hp:475,atk:465,def:485,spd:475,charm:475}, evo:null}
   ]},
   { key:'monster_03', element:'wood', forms:[
-    {id:'monster_03_a', name:'小葉龍', hp:295, atk:275, def:290, spd:280, charm:285, evo:20},
-    {id:'monster_03_b', name:'楓葉龍', hp:395, atk:375, def:390, spd:380, charm:385, evo:45},
-    {id:'monster_03_c', name:'落葉龍', hp:495, atk:475, def:490, spd:480, charm:485, evo:null}
+    {id:'monster_03_a', name:'小葉龍', avg:275, max:{hp:285,atk:265,def:280,spd:270,charm:275}, evo:20},
+    {id:'monster_03_b', name:'楓葉龍', avg:375, max:{hp:385,atk:365,def:380,spd:370,charm:375}, evo:45},
+    {id:'monster_03_c', name:'落葉龍', avg:475, max:{hp:485,atk:465,def:480,spd:470,charm:475}, evo:null}
   ]},
   { key:'monster_04', element:'metal', forms:[
-    {id:'monster_04_a', name:'金銀龍', hp:480, atk:485, def:480, spd:485, charm:495, evo:null}
+    {id:'monster_04_a', name:'金銀龍', avg:475, max:{hp:470,atk:475,def:470,spd:475,charm:485}, evo:null}
   ]},
   { key:'monster_05', element:'earth', forms:[
-    {id:'monster_05_a', name:'土匪龍', hp:475, atk:490, def:490, spd:485, charm:485, evo:null}
+    {id:'monster_05_a', name:'土匪龍', avg:475, max:{hp:465,atk:480,def:480,spd:475,charm:475}, evo:null}
   ]}
 ];
 const DEX_MAP = Object.fromEntries(DEX.map(f => [f.key, f]));
 
-// 招式（來源：fire_skills 工作表；其他屬性尚未提供）
+// 圖鑑以「進化階段」為單位：每個形態一筆，不是以家族一筆
+const DEX_FORMS = [];
+DEX.forEach(fam => fam.forms.forEach((form, i) => {
+  DEX_FORMS.push({
+    no: DEX_FORMS.length + 1,
+    id: form.id, name: form.name, form: form,
+    famKey: fam.key, element: fam.element,
+    stage: i + 1, stages: fam.forms.length
+  });
+}));
+const FORM_MAP = Object.fromEntries(DEX_FORMS.map(f => [f.id, f]));
+
+/* 招式（來源：fire/water/tree/metal/ground_skills 工作表）
+   effect 為原始描述；effectType／value 供日後戰鬥系統解析使用
+   dot：每 2 秒持續傷害／回復（%）；mod：對戰期間單次增減能力（%）；extra：額外削減餘下血量（%） */
 const SKILLS = {
-  f_01:{id:'f_01', name:'噴火',   power:50, acc:100, effect:'沒有', element:'fire'},
-  f_02:{id:'f_02', name:'火龍捲', power:70, acc:90,  effect:'沒有', element:'fire'}
+  f_01:{id:'f_01', name:'噴火',     power:50,  acc:100, effect:'沒有特殊效果', element:'fire'},
+  f_02:{id:'f_02', name:'火龍捲',   power:60,  acc:90,  effect:'每2秒減少對方血量8%', element:'fire', effectType:'dot',   value:8,  target:'foe'},
+  f_03:{id:'f_03', name:'火花彈',   power:10,  acc:70,  effect:'每2秒減少對方血量10%', element:'fire', effectType:'dot',   value:10, target:'foe'},
+  f_04:{id:'f_04', name:'烈焰衝撞', power:90,  acc:80,  effect:'沒有特殊效果', element:'fire'},
+  f_05:{id:'f_05', name:'熱風掃場', power:75,  acc:90,  effect:'沒有特殊效果', element:'fire'},
+  f_06:{id:'f_06', name:'熔岩風暴', power:85,  acc:85,  effect:'沒有特殊效果', element:'fire'},
+  f_07:{id:'f_07', name:'火焰舞',   power:80,  acc:90,  effect:'此對戰期間增加己方的攻擊力10%', element:'fire', effectType:'mod', value:10, stat:'atk', target:'self'},
+  f_08:{id:'f_08', name:'三昧真火', power:60,  acc:95,  effect:'此對戰期間減少對方的攻擊力10%', element:'fire', effectType:'mod', value:10, stat:'atk', target:'foe'},
+  f_09:{id:'f_09', name:'炎陽貫日', power:80,  acc:85,  effect:'沒有特殊效果', element:'fire'},
+  f_10:{id:'f_10', name:'大字爆炎', power:100, acc:80,  effect:'每2秒減少對方血量15%', element:'fire', effectType:'dot',   value:15, target:'foe'},
+
+  w_01:{id:'w_01', name:'水槍連射', power:50,  acc:100, effect:'沒有特殊效果', element:'water'},
+  w_02:{id:'w_02', name:'泡沫衝擊', power:60,  acc:80,  effect:'沒有特殊效果', element:'water'},
+  w_03:{id:'w_03', name:'潮旋困敵', power:70,  acc:85,  effect:'每2秒減少對方血量8%', element:'water', effectType:'dot', value:8, target:'foe'},
+  w_04:{id:'w_04', name:'水流噴射', power:90,  acc:100, effect:'沒有特殊效果', element:'water'},
+  w_05:{id:'w_05', name:'濁流怒濤', power:95,  acc:95,  effect:'每2秒減少對方血量10%', element:'water', effectType:'dot', value:10, target:'foe'},
+  w_06:{id:'w_06', name:'海嘯巨浪', power:100, acc:100, effect:'沒有特殊效果', element:'water'},
+  w_07:{id:'w_07', name:'冰凍光束', power:90,  acc:90,  effect:'沒有特殊效果', element:'water'},
+  w_08:{id:'w_08', name:'水幕防護', power:80,  acc:80,  effect:'此對戰期間增加己方的防禦力10%', element:'water', effectType:'mod', value:10, stat:'def', target:'self'},
+  w_09:{id:'w_09', name:'潛水突襲', power:85,  acc:95,  effect:'此對戰期間減少對方的防禦力10%', element:'water', effectType:'mod', value:10, stat:'def', target:'foe'},
+  w_10:{id:'w_10', name:'深海壓力', power:95,  acc:90,  effect:'每2秒減少對方血量15%', element:'water', effectType:'dot', value:15, target:'foe'},
+
+  t_01:{id:'t_01', name:'種子炸彈', power:50,  acc:100, effect:'沒有特殊效果', element:'wood'},
+  t_02:{id:'t_02', name:'落葉旋風', power:70,  acc:80,  effect:'此對戰期間增加己方的速度10%', element:'wood', effectType:'mod', value:10, stat:'spd', target:'self'},
+  t_03:{id:'t_03', name:'藤鞭抽擊', power:80,  acc:90,  effect:'沒有特殊效果', element:'wood'},
+  t_04:{id:'t_04', name:'寄生種子', power:60,  acc:80,  effect:'每2秒回復己方血量8%', element:'wood', effectType:'dot', value:8, target:'self'},
+  t_05:{id:'t_05', name:'光合回復', power:10,  acc:100, effect:'每2秒回復己方血量10%', element:'wood', effectType:'dot', value:10, target:'self'},
+  t_06:{id:'t_06', name:'木角衝撞', power:85,  acc:95,  effect:'此對戰期間減少對方的速度10%', element:'wood', effectType:'mod', value:10, stat:'spd', target:'foe'},
+  t_07:{id:'t_07', name:'落葉旋風', power:90,  acc:70,  effect:'沒有特殊效果', element:'wood'},
+  t_08:{id:'t_08', name:'青草場地', power:20,  acc:100, effect:'每2秒回復己方血量15%', element:'wood', effectType:'dot', value:15, target:'self'},
+  t_09:{id:'t_09', name:'巨木重壓', power:100, acc:90,  effect:'沒有特殊效果', element:'wood'},
+  t_10:{id:'t_10', name:'木槌重擊', power:90,  acc:100, effect:'沒有特殊效果', element:'wood'},
+
+  m_01:{id:'m_01', name:'銳爪連斬', power:50,  acc:100, effect:'沒有特殊效果', element:'metal'},
+  m_02:{id:'m_02', name:'鐵尾橫掃', power:80,  acc:95,  effect:'此對戰期間減少對方的速度5%', element:'metal', effectType:'mod', value:5, stat:'spd', target:'foe'},
+  m_03:{id:'m_03', name:'鐵壁防禦', power:10,  acc:90,  effect:'此對戰期間增加己方的防禦力10%', element:'metal', effectType:'mod', value:10, stat:'def', target:'self'},
+  m_04:{id:'m_04', name:'刀刃風暴', power:30,  acc:85,  effect:'每2秒減少對方血量6%', element:'metal', effectType:'dot', value:6, target:'foe'},
+  m_05:{id:'m_05', name:'金屬音爆', power:75,  acc:95,  effect:'此對戰期間減少對方的防禦力10%', element:'metal', effectType:'mod', value:10, stat:'def', target:'foe'},
+  m_06:{id:'m_06', name:'反射裝甲', power:80,  acc:70,  effect:'額外減少對方餘下的血量10%', element:'metal', effectType:'extra', value:10, target:'foe'},
+  m_07:{id:'m_07', name:'金盾反擊', power:85,  acc:60,  effect:'額外減少對方餘下的血量15%', element:'metal', effectType:'extra', value:15, target:'foe'},
+  m_08:{id:'m_08', name:'鋼爪撕裂', power:90,  acc:95,  effect:'沒有特殊效果', element:'metal'},
+  m_09:{id:'m_09', name:'金剛衝擊', power:95,  acc:100, effect:'沒有特殊效果', element:'metal'},
+  m_10:{id:'m_10', name:'合金砲擊', power:100, acc:80,  effect:'每2秒減少對方血量10%', element:'metal', effectType:'dot', value:10, target:'foe'},
+
+  g_01:{id:'g_01', name:'泥巴射擊', power:50,  acc:100, effect:'沒有特殊效果', element:'earth'},
+  g_02:{id:'g_02', name:'岩石封鎖', power:40,  acc:95,  effect:'此對戰期間減少對方的速度10%', element:'earth', effectType:'mod', value:10, stat:'spd', target:'foe'},
+  g_03:{id:'g_03', name:'沙塵暴',   power:70,  acc:90,  effect:'每2秒減少對方血量10%', element:'earth', effectType:'dot', value:10, target:'foe'},
+  g_04:{id:'g_04', name:'大地之力', power:60,  acc:85,  effect:'每2秒回復己方血量10%', element:'earth', effectType:'dot', value:10, target:'self'},
+  g_05:{id:'g_05', name:'地震踏擊', power:100, acc:85,  effect:'此對戰期間減少對方的防禦力10%', element:'earth', effectType:'mod', value:10, stat:'def', target:'foe'},
+  g_06:{id:'g_06', name:'挖洞突襲', power:70,  acc:100, effect:'沒有特殊效果', element:'earth'},
+  g_07:{id:'g_07', name:'山崩地裂', power:100, acc:90,  effect:'沒有特殊效果', element:'earth'},
+  g_08:{id:'g_08', name:'堅硬滾動', power:80,  acc:95,  effect:'沒有特殊效果', element:'earth'},
+  g_09:{id:'g_09', name:'岩石砲彈', power:90,  acc:85,  effect:'沒有特殊效果', element:'earth'},
+  g_10:{id:'g_10', name:'大地封鎖', power:80,  acc:100, effect:'此對戰期間減少對方的速度15%', element:'earth', effectType:'mod', value:15, stat:'spd', target:'foe'}
 };
-const ELEMENT_SKILLS = { fire:['f_01','f_02'] };
+
+// 每隻精靈可持有的招式（對應表上的招式1～8編號）
+const FORM_SKILLS = {
+  monster_01:['f_01','f_02','f_03','f_04','f_05','f_06','f_07','f_08'],
+  monster_02:['w_01','w_02','w_03','w_04','w_05','w_06','w_07','w_08'],
+  monster_03:['t_01','t_02','t_03','t_04','t_05','t_06','t_07','t_08'],
+  monster_04:['m_01','m_02','m_03','m_04','m_05','m_06','m_07','m_08'],
+  monster_05:['g_01','g_02','g_03','g_04','g_05','g_06','g_07','g_08']
+};
+
+// 各招式格的解鎖等級（招式1～招式8）
+const SKILL_UNLOCK = [1, 8, 12, 16, 24, 30, 37, 45];
+
+// 每隻精靈同時只能使用四個招式
+const SKILL_SLOTS = 4;
 
 const STARTERS = ['monster_01','monster_02','monster_03'];
 
@@ -547,6 +724,30 @@ function migrate(data){
   data.dexSeen = data.dexSeen || {};
   data.dexCaught = data.dexCaught || {};
   data.stats = data.stats || {battles:0, wins:0};
+  // v1 → v2：圖鑑鍵從家族（monster_01）改為形態（monster_01_a）
+  if ((data.v || 1) < 2){
+    const conv = obj => {
+      const out = {};
+      Object.keys(obj || {}).forEach(k => {
+        if (k.indexOf('_') > -1 && FORM_MAP[k]) out[k] = obj[k];       // 已是形態鍵
+        else if (DEX_MAP[k]) out[k + '_a'] = obj[k];                   // 舊家族鍵 → 第一形態
+      });
+      return out;
+    };
+    data.dexSeen   = conv(data.dexSeen);
+    data.dexCaught = conv(data.dexCaught);
+    data.v = 2;
+  }
+  // v2 → v3：加入主角名稱與另一位夥伴名稱
+  if ((data.v || 1) < 3){
+    const g = (data.player && data.player.gender) === 'girl' ? 'girl' : 'boy';
+    data.player = data.player || {};
+    if (!data.player.name)        data.player.name = (g === 'girl' ? 'Henry' : 'Cherry');
+    if (!data.player.partnerName) data.player.partnerName = (g === 'girl' ? 'Cherry' : 'Henry');
+    data.v = 3;
+  }
+  // 已收服必然算已遇見（圖鑑顯示需要）
+  Object.keys(data.dexCaught || {}).forEach(k => { data.dexSeen[k] = true; });
   return data;
 }
 
@@ -574,6 +775,9 @@ function uid(){
 /* ---------- 5. 遊戲資料運算 ---------- */
 function familyOf(key){ return DEX_MAP[key] || null; }
 
+// 隨機值為 0（起始三隻精靈、舊存檔、無隨機資料時使用）
+const ZERO_ROLL = {hp:0, atk:0, def:0, spd:0, charm:0};
+
 function partnerMonster(){
   if (!S) return null;
   return S.monsters.find(m => m.uid === S.partnerUid) || null;
@@ -586,8 +790,24 @@ function formIndexOf(fam, level){
   return i;
 }
 
-function statValue(base, level){
-  return Math.round(base * (1 + (level - 1) * CONFIG.STAT_GROWTH));
+// 能力值 = (最大值 + 隨機值) × 等級 ÷ 100，四捨五入
+// 隨機值 −5 ~ +5；每隻精靈在生成時固定一組（存在 mon.roll），使其能力值穩定
+function rollStats(){
+  const out = {};
+  const n = CONFIG.STAT_JITTER;
+  STAT_DEFS.forEach(([k]) => { out[k] = Math.floor(Math.random() * (n * 2 + 1)) - n; });
+  return out;
+}
+
+function statValue(max, level, jitter){
+  return Math.round((max + (jitter || 0)) * level / 100);
+}
+
+// 能力條比例：以「同等級的最高可能值」為滿格，讓任何等級都能比較相對強弱
+// 例：Lv.5 能力值約 14，滿格為 505×5/100 ≈ 25，因此 14/25 ≈ 56%
+function statBarPct(v, level){
+  const peak = CONFIG.STAT_PEAK * clamp(level || 1, 1, 100) / 100;
+  return clamp(v / Math.max(peak, 1) * 100, 4, 100);
 }
 
 // 取得夥伴的完整呈現資料
@@ -596,20 +816,47 @@ function describe(mon){
   if (!fam) return null;
   const fi   = formIndexOf(fam, mon.level);
   const form = fam.forms[fi];
+  const roll = mon.roll || ZERO_ROLL;   // 起始三隻與舊存檔的隨機值為 0
   const st = {
-    hp:    statValue(form.hp,    mon.level),
-    atk:   statValue(form.atk,   mon.level),
-    def:   statValue(form.def,   mon.level),
-    spd:   statValue(form.spd,   mon.level),
-    charm: statValue(form.charm, mon.level)
+    hp:    statValue(form.max.hp,    mon.level, roll.hp),
+    atk:   statValue(form.max.atk,   mon.level, roll.atk),
+    def:   statValue(form.max.def,   mon.level, roll.def),
+    spd:   statValue(form.max.spd,   mon.level, roll.spd),
+    charm: statValue(form.max.charm, mon.level, roll.charm)
   };
+  const avg = Math.round((st.hp + st.atk + st.def + st.spd + st.charm) / 5);
+  // 升級所需經驗＝五項能力平均值 × 目前等級（四捨五入）
+  const expNeed = Math.round(avg * mon.level);
+  const exp = Math.max(0, Math.round(mon.exp || 0));
   return {
     fam, form, formIndex:fi,
+    level: mon.level,
     element: ELEMENTS[fam.element],
     stats: st,
-    avg: Math.round((st.hp + st.atk + st.def + st.spd + st.charm) / 5),
+    avg: avg,
+    exp: exp,
+    expNeed: expNeed,
+    expPct: clamp(expNeed > 0 ? exp / expNeed * 100 : 0, 0, 100),
     nextEvo: (fi < fam.forms.length - 1) ? {level:form.evo, form:fam.forms[fi+1]} : null
   };
+}
+
+// 增加經驗值並處理連續升級；回傳升了幾級、是否進化
+function gainExp(mon, amount){
+  const res = {levels:0, evolved:false, before:mon.level};
+  if (!mon || !amount || amount < 0) return res;
+  mon.exp = (mon.exp || 0) + amount;
+  // 升級後平均值改變，所需經驗也會變，所以逐級重算
+  for (let guard = 0; guard < 200; guard++){
+    const d = describe(mon);
+    if (!d || d.expNeed <= 0 || mon.exp < d.expNeed) break;
+    mon.exp -= d.expNeed;
+    const prevForm = d.formIndex;
+    mon.level++;
+    res.levels++;
+    if (describe(mon).formIndex > prevForm) res.evolved = true;
+  }
+  return res;
 }
 
 const STAT_DEFS = [
@@ -621,8 +868,64 @@ const STAT_DEFS = [
 ];
 
 function dexProgress(){
-  const caught = Object.keys(S.dexCaught || {}).length;
-  return caught + ' / ' + CONFIG.DEX_TOTAL;
+  // 以進化階段計算：已捕獲的形態數 / 全部形態數
+  const caught = DEX_FORMS.filter(f => S && S.dexCaught && S.dexCaught[f.id]).length;
+  return caught + ' / ' + DEX_FORMS.length;
+}
+
+/* 招式狀態
+   - 招式1～8 依 SKILL_UNLOCK 的等級逐格解鎖
+   - 已解鎖的可能超過 4 招，但同時只能使用 4 招
+   - 選用順序：精靈自選（mon.skills，最多 4 個）優先，未選則自動取已解鎖的前 4 招 */
+function skillState(mon){
+  const ids   = FORM_SKILLS[mon.dexKey || familyKeyOf(mon)] || [];
+  const level = mon.level || 1;
+
+  const all = ids.map((id, i) => {
+    const s = SKILLS[id];
+    if (!s) return null;
+    const unlock = SKILL_UNLOCK[i] !== undefined ? SKILL_UNLOCK[i] : 1;
+    return {
+      slot: i + 1, unlock: unlock, skill: s,
+      unlocked: level >= unlock
+    };
+  }).filter(Boolean);
+
+  const unlocked = all.filter(x => x.unlocked);
+
+  // 玩家指定的出戰招式（過濾掉不存在或未解鎖的）
+  const chosenIds = Array.isArray(mon.skills) ? mon.skills : null;
+  let equipped;
+  if (chosenIds && chosenIds.length){
+    equipped = chosenIds
+      .map(id => unlocked.find(x => x.skill.id === id))
+      .filter(Boolean)
+      .slice(0, SKILL_SLOTS);
+    // 指定的招式不足時，自動補滿
+    if (equipped.length < SKILL_SLOTS){
+      unlocked.forEach(x => {
+        if (equipped.length < SKILL_SLOTS && equipped.indexOf(x) === -1) equipped.push(x);
+      });
+    }
+  } else {
+    equipped = unlocked.slice(0, SKILL_SLOTS);
+  }
+
+  return {
+    all: all,                  // 全部招式（含未解鎖）
+    slotCount: all.length,     // 招式槽總數
+    unlocked: unlocked,        // 已解鎖
+    equipped: equipped,        // 實際可出戰的（最多 4）
+    locked: all.filter(x => !x.unlocked),
+    full: unlocked.length > SKILL_SLOTS
+  };
+}
+
+// 取得精靈所屬家族鍵（兼容舊資料只存 dex 的情況）
+function familyKeyOf(mon){
+  if (!mon) return null;
+  if (mon.dexKey) return mon.dexKey;
+  return mon.dex;
 }
 
 /* ---------- 6. 畫面切換 ---------- */
@@ -667,34 +970,77 @@ function renderTitle(){
 
 /* ---------- 8. 主角選擇 ---------- */
 let pendingGender = null;
+let pendingName   = '';
+
+// 未選的另一方使用固定名稱
+const NPC_NAME = {boy:'Cherry', girl:'Henry'};
+
+function currentNameInput(){
+  return $('#name-input');
+}
+
+// 依目前選擇更新輸入框狀態與提示
+function syncNameField(){
+  const input = currentNameInput();
+  const hint  = $('#name-hint');
+  const next  = $('#btn-gender-next');
+
+  if (!pendingGender){
+    input.value = '';
+    input.disabled = true;
+    hint.textContent = '請先選擇主角身份。';
+    next.disabled = true;
+    return;
+  }
+
+  input.disabled = false;
+  hint.textContent = '另一位夥伴將命名為「' + NPC_NAME[pendingGender] + '」。';
+  next.disabled = input.value.trim().length === 0;
+}
 
 function renderGender(){
   pendingGender = null;
-  $('#btn-gender-next').disabled = true;
+  pendingName = '';
   $$('.gender-card').forEach(c => c.classList.remove('sel'));
+  syncNameField();
   go('s-gender');
 }
 
 $$('.gender-card').forEach(card => {
   card.addEventListener('click', () => {
+    const changed = pendingGender !== card.dataset.gender;
     pendingGender = card.dataset.gender;
     $$('.gender-card').forEach(c => c.classList.toggle('sel', c === card));
-    $('#btn-gender-next').disabled = false;
+    if (changed) currentNameInput().value = '';
+    syncNameField();
+    currentNameInput().focus();
   });
+});
+
+$('#name-input').addEventListener('input', () => {
+  const v = currentNameInput().value.trim();
+  $('#btn-gender-next').disabled = !pendingGender || v.length === 0;
+});
+
+$('#name-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !$('#btn-gender-next').disabled) $('#btn-gender-next').click();
 });
 
 $('#btn-gender-next').addEventListener('click', () => {
   if (!pendingGender) return;
+  const name = currentNameInput().value.trim();
+  if (!name){ toast('請輸入主角名稱'); return; }
+  pendingName = name;
   renderPartnerSelect();
 });
 
 /* ---------- 9. 拍檔選擇 ---------- */
 let pendingPartner = null;
 
-function miniBars(desc){
+function miniBars(desc, level){
   return '<div class="mini-bars">' + STAT_DEFS.map(([k,label,grad]) => {
     const v = desc.stats[k];
-    const w = clamp(v / CONFIG.STAT_SCALE * 100, 6, 100);
+    const w = statBarPct(v, level || desc.level || CONFIG.START_LEVEL);
     return '<div><i><b style="width:' + w + '%;background:' + grad + '"></b></i>'
          + '<strong>' + v + '</strong><em>' + label + '</em></div>';
   }).join('') + '</div>';
@@ -719,7 +1065,7 @@ function renderPartnerSelect(){
       +     '<span class="mon-name">' + desc.form.name + '</span>'
       +     '<span class="mon-lv">Lv.' + CONFIG.START_LEVEL + '</span>'
       +   '</div>'
-      +   miniBars(desc)
+      +   miniBars(desc, CONFIG.START_LEVEL)
       +   '<div class="avg-tag">五項平均 ' + desc.avg + '・Lv.' + desc.form.evo + ' 進化</div>'
       + '</div>'
       + '</button>';
@@ -738,22 +1084,22 @@ function renderPartnerSelect(){
 
 $('#btn-partner-start').addEventListener('click', () => {
   if (!pendingPartner) return;
-  startNewGame(pendingGender, pendingPartner);
+  startNewGame(pendingGender, pendingPartner, pendingName);
 });
 
 /* ---------- 10. 建立新存檔 ---------- */
-function startNewGame(gender, familyKey){
+function startNewGame(gender, familyKey, playerName){
   const id = uid();
-  const mon = {uid:id, dex:familyKey, level:CONFIG.START_LEVEL, exp:0, caughtAt:Date.now()};
+  const mon = {uid:id, dex:familyKey, level:CONFIG.START_LEVEL, exp:0, roll:{...ZERO_ROLL}, caughtAt:Date.now()};
   S = {
     v:1,
     createdAt: Date.now(),
     updatedAt: Date.now(),
-    player: {gender: gender, coins: CONFIG.START_COINS},
+    player: {gender: gender, name: playerName, partnerName: NPC_NAME[gender], coins: CONFIG.START_COINS},
     monsters: [mon],
     partnerUid: id,
-    dexSeen:   {[familyKey]: true},
-    dexCaught: {[familyKey]: true},
+    dexSeen:   STARTERS.reduce((o, k) => { o[k + '_a'] = true; return o; }, {}),
+    dexCaught: {[mon.dex + '_a']: true},
     items:  {},
     quests: {done:{}},
     stats:  {battles:0, wins:0}
@@ -788,16 +1134,23 @@ function renderMain(){
   $('#p-name').textContent  = desc.form.name;
   $('#p-level').textContent = 'Lv.' + mon.level;
 
+  // 經驗值：升級需求＝五項平均 × 目前等級
+  $('#p-expbar').style.width = desc.expPct.toFixed(1) + '%';
+  $('#p-exptext').textContent = 'EXP ' + nf(desc.exp) + ' / ' + nf(desc.expNeed);
+
   // 能力值
   $('#stats').innerHTML = STAT_DEFS.map(([k,label,grad]) => {
     const v = desc.stats[k];
-    const w = clamp(v / CONFIG.STAT_SCALE * 100, 4, 100);
+    const w = statBarPct(v, desc.level);
     return '<div class="stat"><span class="sl">' + label + '</span>'
          + '<div class="bar"><i style="width:' + w + '%;background:' + grad + '"></i></div>'
          + '<b>' + v + '</b></div>';
   }).join('');
 
   // 左下摘要
+  const pname = (S.player && S.player.name) || (S.player.gender === 'girl' ? 'Henry' : 'Cherry');
+  $('#mini-name').textContent   = pname;
+  $('#mini-avatar').textContent = pname.slice(0, 1);
   $('#mini-dex').textContent   = dexProgress();
   $('#mini-owned').textContent = S.monsters.length;
   $('#mini-quest').textContent = Object.keys(S.quests.done || {}).length;
@@ -815,10 +1168,21 @@ function openSheet(title, html){
 function closeSheet(){ sheet.classList.remove('on'); }
 
 sheet.addEventListener('click', e => {
+  const trainCard = e.target.closest('[data-train]');
+  if (trainCard){
+    const f = FORM_MAP[trainCard.dataset.train];
+    toast('對戰系統開發中，已選擇：' + (f ? f.name : ''));
+    return;
+  }
+
+  const card = e.target.closest('.mon-card[data-uid]');
+  if (card){ renderMonsterDetail(card.dataset.uid); return; }
+
   const act = e.target.closest('[data-action]');
   if (!act) return;
   const a = act.dataset.action;
   if (a === 'close') closeSheet();
+  if (a === 'box-back')      renderBox();
   if (a === 'reset-ask')     showResetConfirm();
   if (a === 'reset-cancel')  hideResetConfirm();
   if (a === 'reset-confirm') doReset();
@@ -874,6 +1238,7 @@ $('#menu').addEventListener('click', e => {
   const key = btn.dataset.menu;
   if (key === 'box')  return renderBox();
   if (key === 'dex')  return renderDex();
+  if (key === 'training') return renderTraining();
   return renderComingSoon(key);
 });
 
@@ -898,13 +1263,52 @@ function renderComingSoon(key){
   );
 }
 
+/* ---------- 14b. 訓練所 ---------- */
+// 練習對手：以已建檔的精靈為對象，等級依玩家夥伴調整
+function trainingOpponents(){
+  const mon = partnerMonster();
+  const base = mon ? mon.level : CONFIG.START_LEVEL;
+  return DEX_FORMS
+    .filter(f => f.name)
+    .map((f, i) => ({
+      form: f,
+      level: clamp(base - 2 + (i % 5), 1, 100)
+    }));
+}
+
+function renderTraining(){
+  const list = trainingOpponents();
+  const cards = list.map(o => {
+    const desc = describe({dex: o.form.famKey, level: o.level});
+    const el = ELEMENTS[o.form.element];
+    return '<button class="mon-card" data-train="' + o.form.id + '">'
+      + '<div class="sprite-box" style="width:calc(var(--u)*15);height:calc(var(--u)*15)">'
+      +   '<img src="' + monImg(o.form.id) + '" alt="" onerror="spriteErr(this)">'
+      + '</div>'
+      + '<div class="mon-info">'
+      +   '<div class="mon-line1">'
+      +     '<span class="chip" style="--c1:' + el.c1 + '">' + el.name + '</span>'
+      +     '<span class="mon-name">' + o.form.name + '</span>'
+      +     '<span class="mon-lv">Lv.' + o.level + '</span>'
+      +   '</div>'
+      +   miniBars(desc, o.level)
+      + '</div></button>';
+  }).join('');
+
+  openSheet('訓練所', ''
+    + '<div class="note">選擇練習對手進行對戰。戰勝可獲得經驗值與金幣，'
+    + '失敗不會失去精靈。<br>對戰流程仍在開發中，目前為選擇介面。</div>'
+    + '<div class="list">' + cards + '</div>'
+  );
+}
+
 /* ---------- 15. 收集盒 ---------- */
 function renderBox(){
   const cards = S.monsters.map(m => {
     const desc = describe(m);
     if (!desc) return '';
     const isPartner = m.uid === S.partnerUid;
-    return '<div class="mon-card">'
+    return '<button class="mon-card" data-uid="' + m.uid + '">'
       + '<div class="sprite-box" style="width:calc(var(--u)*15);height:calc(var(--u)*15)">'
       +   '<img src="' + monImg(desc.form.id) + '" alt="" onerror="spriteErr(this)">'
       + '</div>'
@@ -914,43 +1318,102 @@ function renderBox(){
       +     '<span class="mon-name">' + desc.form.name + '</span>'
       +     '<span class="mon-lv">Lv.' + m.level + (isPartner ? '・夥伴' : '') + '</span>'
       +   '</div>'
-      +   miniBars(desc)
-      + '</div></div>';
+      +   miniBars(desc, m.level)
+      + '</div></button>';
   }).join('');
 
   openSheet('收集盒（' + S.monsters.length + '）', ''
-    + '<div class="note">這裡列出你擁有的所有精靈。收服新精靈後會自動出現在此。</div>'
+    + '<div class="note">點選精靈可查看等級、能力值、經驗值與招式。</div>'
     + '<div class="list">' + cards + '</div>'
+  );
+}
+
+/* ---------- 15b. 精靈詳細資料 ---------- */
+function renderMonsterDetail(uid){
+  const mon = S.monsters.find(m => m.uid === uid);
+  if (!mon) return;
+  const desc = describe(mon);
+  const isPartner = mon.uid === S.partnerUid;
+  const st = desc.stats;
+
+  // 招式：依等級解鎖，同時只能使用四招
+  const ss = skillState(mon);
+  const eqIds = ss.equipped.map(x => x.skill.id);
+  const skillHtml = ss.all.length
+    ? ss.all.map(x => {
+        const s = x.skill;
+        const isEq = eqIds.indexOf(s.id) > -1;
+        return '<div class="skill-row' + (x.unlocked ? '' : ' locked') + (isEq ? ' equipped' : '') + '">'
+          + '<div class="skill-top"><b>' + s.name
+          +   (isEq ? '<span class="skill-slot">出戰 ' + (eqIds.indexOf(s.id) + 1) + '</span>' : '')
+          +   (x.unlocked ? '' : '<span class="skill-lock">Lv.' + x.unlock + ' 解鎖</span>')
+          + '</b>'
+          +   '<span class="skill-pow">威力 ' + s.power + '・命中 ' + s.acc + '%</span></div>'
+          + '<em>' + s.effect + '</em></div>';
+      }).join('')
+      + '<div class="note">招式槽 ' + ss.slotCount + ' 個，已解鎖 ' + ss.unlocked.length
+      + ' 個；每隻精靈同時只能使用 ' + SKILL_SLOTS + ' 招。'
+      + (ss.full ? '已解鎖超過 ' + SKILL_SLOTS + ' 招，目前出戰的是前 ' + SKILL_SLOTS + ' 招。' : '')
+      + '</div>'
+    : '<div class="note">此精靈尚未建立招式資料。</div>';
+
+  openSheet(desc.form.name, ''
+    + '<div class="detail-hero">'
+    +   '<div class="sprite-box" style="width:calc(var(--u)*26);height:calc(var(--u)*26)">'
+    +     '<img src="' + monImg(desc.form.id) + '" alt="" onerror="spriteErr(this)"></div>'
+    +   '<div class="detail-id">'
+    +     '<span class="chip" style="--c1:' + desc.element.c1 + '">' + desc.element.name + '</span>'
+    +     '<b class="detail-name">' + desc.form.name + '</b>'
+    +     '<span class="lv">Lv.' + mon.level + (isPartner ? '・夥伴' : '') + '</span>'
+    +     '<span class="detail-sub">No.' + desc.fam.key.replace('monster_', '') + '・第 ' + (desc.formIndex + 1) + ' 階</span>'
+    +   '</div>'
+    + '</div>'
+    + '<div class="info-row"><span>血量</span><b>' + nf(st.hp) + '</b></div>'
+    + '<div class="stats">' + STAT_DEFS.map(([k,label,grad]) => {
+        const v = st[k];
+        const w = statBarPct(v, mon.level);
+        return '<div class="stat"><span class="sl">' + label + '</span>'
+             + '<div class="bar"><i style="width:' + w + '%;background:' + grad + '"></i></div>'
+             + '<b>' + v + '</b></div>';
+      }).join('') + '</div>'
+    + '<div class="info-row"><span>五項平均</span><b>' + desc.avg + '</b></div>'
+    + '<div class="info-row"><span>經驗值</span><b>EXP ' + nf(desc.exp) + ' / ' + nf(desc.expNeed) + '</b></div>'
+    + '<div class="exp-row"><div class="exp-bar"><i style="width:' + desc.expPct.toFixed(1) + '%"></i></div></div>'
+    + '<div class="info-row"><span>下一階段</span><b>'
+      + (desc.nextEvo ? desc.nextEvo.form.name + '（Lv.' + desc.nextEvo.level + '）' : '已是最終形態')
+      + '</b></div>'
+    + '<div class="sec-title">招式</div>'
+    + skillHtml
+    + '<button class="btn ghost" data-action="box-back">返回收集盒</button>'
   );
 }
 
 /* ---------- 16. 圖鑑 ---------- */
 function renderDex(){
-  const cells = [];
-  for (let i = 1; i <= CONFIG.DEX_TOTAL; i++){
-    const no = String(i).padStart(2,'0');
-    const key = 'monster_' + no;
-    const fam = familyOf(key);
-    const caught = !!(S.dexCaught && S.dexCaught[key]);
-    const known  = !!fam;
-
-    if (known && caught){
-      const desc = describe({dex:key, level:S.partnerUid && partnerMonster() && partnerMonster().dex === key
-        ? partnerMonster().level : 1});
-      cells.push('<div class="dex-cell caught">'
-        + '<span class="badge">✓</span>'
-        + '<div class="sprite-box sb"><img src="' + monImg(desc.form.id) + '" alt="" onerror="spriteErr(this)"></div>'
-        + '<span>' + desc.form.name + '</span></div>');
-    } else {
-      cells.push('<div class="dex-cell locked">'
-        + '<div class="sprite-box sb"><img src="' + monImg(key + '_a') + '" alt="" onerror="spriteErr(this)"></div>'
-        + '<span>？？？</span></div>');
+  const cells = DEX_FORMS.map(f => {
+    const seen   = !!(S.dexSeen   && S.dexSeen[f.id]);
+    const caught = !!(S.dexCaught && S.dexCaught[f.id]);
+    if (seen || caught){
+      const el = ELEMENTS[f.element];
+      // 遇見即顯示圖片與名稱；只有收服過才加綠剔
+      return '<div class="dex-cell' + (caught ? ' caught' : '') + '">'
+        + (caught ? '<span class="badge">✓</span>' : '')
+        + '<div class="sprite-box sb"><img src="' + monImg(f.id) + '" alt="" onerror="spriteErr(this)"></div>'
+        + '<span>' + f.name + '</span>'
+        + '<em style="--c1:' + el.c1 + '">' + el.name + '・' + f.stage + '階</em></div>';
     }
-  }
+    // 未遇見：只顯示「?」，不露出剪影
+    return '<div class="dex-cell locked">'
+      + '<div class="sprite-box sb"><span class="qm">?</span></div>'
+      + '<span>？？？</span></div>';
+  }).join('');
+
+  const total = DEX_FORMS.length;
+  const built = DEX_FORMS.filter(f => f.name).length;
   openSheet('圖鑑（' + dexProgress() + '）', ''
-    + '<div class="note">灰階剪影代表尚未遇見的精靈。編號 ' + CONFIG.DEX_TOTAL + ' 個家族中有 '
-    + DEX.length + ' 個已建檔。</div>'
-    + '<div class="dex-grid">' + cells.join('') + '</div>'
+    + '<div class="note">共 ' + total + ' 個進化階段（' + DEX.length + ' 個精靈家族，含 ' + built
+    + ' 個階段已建檔）。遇見過就會顯示圖片，收服後才會有綠色剔號。</div>'
+    + '<div class="dex-grid">' + cells + '</div>'
   );
 }
 
