@@ -54,9 +54,10 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .btn.small{height:calc(var(--u)*9);font-size:calc(var(--u)*3.6);border-radius:calc(var(--u)*2.6)}
 .btn[disabled]{opacity:.42;pointer-events:none;box-shadow:none}
 
-.chip{display:inline-flex;align-items:center;gap:calc(var(--u)*.8);
-  padding:calc(var(--u)*.5) calc(var(--u)*1.8);border-radius:999px;
-  font-size:calc(var(--u)*2.8);font-weight:800;
+.chip{display:inline-flex;align-items:center;justify-content:center;
+  width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);
+  border-radius:calc(var(--u)*1.2);flex:0 0 auto;
+  font-size:calc(var(--u)*2.6);font-weight:800;line-height:1;
   background:color-mix(in srgb,var(--c1,#888) 20%,#ffffff);
   border:1px solid color-mix(in srgb,var(--c1,#888) 58%,#ffffff);
   color:#31414f}
@@ -303,22 +304,42 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   letter-spacing:.08em;margin-top:calc(var(--u)*1);
   padding-bottom:calc(var(--u)*1);border-bottom:1px solid rgba(78,105,140,.14)}
 .skill-row{padding:calc(var(--u)*2) calc(var(--u)*2.4);border-radius:calc(var(--u)*2.2);
-  background:rgba(96,130,170,.07);border-left:3px solid rgba(96,150,215,.62)}
+  /* 底色沿用該精靈屬性的淡色（由 --c1 帶入），與屬性標籤一致 */
+  background:color-mix(in srgb,var(--c1,#7fa8d8) 13%,#ffffff);
+  border-left:calc(var(--u)*.7) solid color-mix(in srgb,var(--c1,#7fa8d8) 62%,#ffffff)}
+.skill-list{display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
 .skill-top{display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*2)}
-.skill-row.locked{opacity:.62;border-left-color:rgba(150,168,190,.55);
-  background:rgba(120,140,165,.06)}
-.skill-row.locked .skill-top b{color:#7c8b9c;font-weight:700}
-.skill-row.equipped{border-left-color:rgba(66,160,110,.85);background:rgba(70,200,120,.10)}
-.skill-lock{display:inline-block;margin-left:calc(var(--u)*1.2);padding:.2em .6em;
-  border-radius:calc(var(--u)*1.4);background:rgba(120,140,165,.16);
-  color:#6b7d91;font-size:.62em;font-weight:700;vertical-align:middle}
+.skill-top b{font-size:calc(var(--u)*3.3);font-weight:800;color:#22303f}
+.skill-row.equipped{
+  background:color-mix(in srgb,var(--c1,#7fa8d8) 22%,#ffffff);
+  border-left-color:color-mix(in srgb,var(--c1,#7fa8d8) 92%,#ffffff)}
 .skill-slot{display:inline-block;margin-left:calc(var(--u)*1.2);padding:.2em .6em;
   border-radius:calc(var(--u)*1.4);background:rgba(78,105,140,.12);
   color:#54687f;font-size:.62em;font-weight:700;vertical-align:middle}
-.skill-top b{font-size:calc(var(--u)*3.3);font-weight:800;color:#22303f}
 .skill-pow{font-size:calc(var(--u)*2.6);color:#6b8299;font-variant-numeric:tabular-nums;white-space:nowrap}
 .skill-row em{display:block;font-style:normal;font-size:calc(var(--u)*2.5);color:#8496a9;
   margin-top:calc(var(--u)*.6)}
+
+/* 選擇出戰招式 */
+.pick-count{font-size:calc(var(--u)*3);font-weight:800;color:#7a8b9e;text-align:center;
+  padding:calc(var(--u)*1) 0;font-variant-numeric:tabular-nums}
+.pick-count.ok{color:#1f7a4d}
+.skill-pick-list{display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
+.skill-pick{display:block;width:100%;text-align:left;padding:calc(var(--u)*2) calc(var(--u)*2.4);
+  border-radius:calc(var(--u)*2.2);border:2px solid transparent;
+  background:color-mix(in srgb,var(--c1,#7fa8d8) 12%,#ffffff);
+  transition:border-color .18s,background .18s,transform .12s}
+.skill-pick:active{transform:scale(.985)}
+.skill-pick.on{border-color:color-mix(in srgb,var(--c1,#7fa8d8) 78%,#ffffff);
+  background:color-mix(in srgb,var(--c1,#7fa8d8) 26%,#ffffff)}
+.skill-pick-top{display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*2)}
+.skill-pick-top b{font-size:calc(var(--u)*3.3);font-weight:800;color:#22303f}
+.skill-pick-mark{font-size:calc(var(--u)*2.4);font-weight:800;color:#7a8b9e;white-space:nowrap}
+.skill-pick.on .skill-pick-mark{color:#1f7a4d}
+.skill-pick-sub{font-size:calc(var(--u)*2.5);color:#6b8299;margin-top:calc(var(--u)*.4);
+  font-variant-numeric:tabular-nums}
+.skill-pick em{display:block;font-style:normal;font-size:calc(var(--u)*2.4);color:#8496a9;
+  margin-top:calc(var(--u)*.5)}
 
 .info-row{display:flex;justify-content:space-between;align-items:center;
   font-size:calc(var(--u)*3.3);color:#68798c;
@@ -543,6 +564,8 @@ const CONFIG = {
   SAVE_KEY:'monsterworld.save.v1',
   START_COINS:1000,      // 新遊戲初始金幣
   START_LEVEL:5,         // 拍檔初始等級
+  MIN_LEVEL:5,           // 所有精靈的等級下限
+  MAX_LEVEL:100,         // 等級上限
   STAT_GROWTH:0.02,      // （已停用，保留相容）舊版每級成長率
   STAT_JITTER:5,         // 能力值隨機值範圍：-5 ~ +5（四捨五入時 ±5 已足夠觸發進位變化）
   STAT_SCALE:500,        // 參考值：最大能力值的理論上限（純顯示用）
@@ -748,6 +771,11 @@ function migrate(data){
   }
   // 已收服必然算已遇見（圖鑑顯示需要）
   Object.keys(data.dexCaught || {}).forEach(k => { data.dexSeen[k] = true; });
+  // 所有精靈等級下限為 5
+  (data.monsters || []).forEach(m => {
+    m.level = clamp(m.level || CONFIG.START_LEVEL, CONFIG.MIN_LEVEL, CONFIG.MAX_LEVEL);
+    if (!m.battle) m.battle = {skills:[], skillDecidedAt:0};
+  });
   return data;
 }
 
@@ -843,7 +871,7 @@ function describe(mon){
 
 // 增加經驗值並處理連續升級；回傳升了幾級、是否進化
 function gainExp(mon, amount){
-  const res = {levels:0, evolved:false, before:mon.level};
+  const res = {levels:0, evolved:false, before:mon.level, newSkill:false};
   if (!mon || !amount || amount < 0) return res;
   mon.exp = (mon.exp || 0) + amount;
   // 升級後平均值改變，所需經驗也會變，所以逐級重算
@@ -852,10 +880,13 @@ function gainExp(mon, amount){
     if (!d || d.expNeed <= 0 || mon.exp < d.expNeed) break;
     mon.exp -= d.expNeed;
     const prevForm = d.formIndex;
+    const prevUnlocked = skillState(mon).unlocked.length;
     mon.level++;
     res.levels++;
     if (describe(mon).formIndex > prevForm) res.evolved = true;
+    if (skillState(mon).unlocked.length > prevUnlocked) res.newSkill = true;
   }
+  mon.level = clamp(mon.level, CONFIG.MIN_LEVEL, CONFIG.MAX_LEVEL);
   return res;
 }
 
@@ -875,11 +906,13 @@ function dexProgress(){
 
 /* 招式狀態
    - 招式1～8 依 SKILL_UNLOCK 的等級逐格解鎖
-   - 已解鎖的可能超過 4 招，但同時只能使用 4 招
-   - 選用順序：精靈自選（mon.skills，最多 4 個）優先，未選則自動取已解鎖的前 4 招 */
+   - 同時只能使用 4 招；解鎖第 5 招起，玩家必須放棄其中一招
+   - mon.skills 記錄目前選擇的四個招式；未記錄時自動取已解鎖的前 4 招 */
 function skillState(mon){
-  const ids   = FORM_SKILLS[mon.dexKey || familyKeyOf(mon)] || [];
-  const level = mon.level || 1;
+  const famKey = mon.dexKey || familyKeyOf(mon);
+  const ids    = FORM_SKILLS[famKey] || [];
+  const level  = mon.level || 1;
+  const battle = mon.battle || {};
 
   const all = ids.map((id, i) => {
     const s = SKILLS[id];
@@ -893,32 +926,54 @@ function skillState(mon){
 
   const unlocked = all.filter(x => x.unlocked);
 
-  // 玩家指定的出戰招式（過濾掉不存在或未解鎖的）
-  const chosenIds = Array.isArray(mon.skills) ? mon.skills : null;
-  let equipped;
-  if (chosenIds && chosenIds.length){
-    equipped = chosenIds
+  // 玩家已選的出戰招式（過濾掉不存在或未解鎖的）
+  let equipped = [];
+  if (battle && Array.isArray(battle.skills) && battle.skills.length){
+    equipped = battle.skills
       .map(id => unlocked.find(x => x.skill.id === id))
       .filter(Boolean)
       .slice(0, SKILL_SLOTS);
-    // 指定的招式不足時，自動補滿
-    if (equipped.length < SKILL_SLOTS){
-      unlocked.forEach(x => {
-        if (equipped.length < SKILL_SLOTS && equipped.indexOf(x) === -1) equipped.push(x);
-      });
-    }
-  } else {
-    equipped = unlocked.slice(0, SKILL_SLOTS);
+  }
+  // 不足 4 招時補滿（依解鎖順序）
+  if (equipped.length < Math.min(unlocked.length, SKILL_SLOTS)){
+    unlocked.forEach(x => {
+      if (equipped.length < Math.min(unlocked.length, SKILL_SLOTS) && equipped.indexOf(x) === -1) equipped.push(x);
+    });
   }
 
+  // 需要玩家選擇放棄：已解鎖超過 4 招，且尚未為當前解鎖數做過選擇
+  const latestSlot = unlocked.length ? unlocked[unlocked.length - 1].slot : 0;
+  const decided     = battle ? (battle.skillDecidedAt || 0) : 0;
+  const needChoice  = equipped.length >= SKILL_SLOTS && latestSlot > decided && unlocked.length > SKILL_SLOTS;
+
   return {
-    all: all,                  // 全部招式（含未解鎖）
-    slotCount: all.length,     // 招式槽總數
-    unlocked: unlocked,        // 已解鎖
-    equipped: equipped,        // 實際可出戰的（最多 4）
-    locked: all.filter(x => !x.unlocked),
-    full: unlocked.length > SKILL_SLOTS
+    all: all,                 // 全部招式（僅供內部比對）
+    slotCount: all.length,    // 招式槽總數
+    unlocked: unlocked,       // 已解鎖（可用）
+    equipped: equipped,       // 實際出戰（最多 4）
+    needChoice: needChoice,
+    latestSlot: latestSlot
   };
+}
+
+// 出戰相關狀態（每隻精靈各自記錄）
+function getBattleState(mon){
+  if (!mon) return null;
+  if (!mon.battle) mon.battle = {};
+  if (!Array.isArray(mon.battle.skills)) mon.battle.skills = [];
+  if (typeof mon.battle.skillDecidedAt !== 'number') mon.battle.skillDecidedAt = 0;
+  return mon.battle;
+}
+
+// 記錄玩家放棄的招式，並重新計算出戰招式
+function setEquippedSkills(mon, ids){
+  if (!mon) return;
+  const b = getBattleState(mon);
+  const st = skillState(mon);
+  const valid = ids.filter(id => st.unlocked.some(x => x.skill.id === id)).slice(0, SKILL_SLOTS);
+  b.skills = valid;
+  b.skillDecidedAt = st.latestSlot;
+  save();
 }
 
 // 取得精靈所屬家族鍵（兼容舊資料只存 dex 的情況）
@@ -1168,6 +1223,11 @@ function openSheet(title, html){
 function closeSheet(){ sheet.classList.remove('on'); }
 
 sheet.addEventListener('click', e => {
+  const pickEl = e.target.closest('[data-pick]');
+  if (pickEl){ toggleSkillPick(pickEl.dataset.pick); return; }
+
+  if (e.target.closest('#btn-skill-confirm')){ confirmSkillPick(); return; }
+
   const trainCard = e.target.closest('[data-train]');
   if (trainCard){
     const f = FORM_MAP[trainCard.dataset.train];
@@ -1183,6 +1243,7 @@ sheet.addEventListener('click', e => {
   const a = act.dataset.action;
   if (a === 'close') closeSheet();
   if (a === 'box-back')      renderBox();
+  if (a === 'skill-pick')    renderSkillPick(act.dataset.uid);
   if (a === 'reset-ask')     showResetConfirm();
   if (a === 'reset-cancel')  hideResetConfirm();
   if (a === 'reset-confirm') doReset();
@@ -1264,7 +1325,7 @@ function renderComingSoon(key){
 }
 
 /* ---------- 14b. 訓練所 ---------- */
-// 練習對手：以已建檔的精靈為對象，等級依玩家夥伴調整
+// 練習對手：以已建檔的精靈為對象，等級依玩家夥伴調整（下限 Lv.5）
 function trainingOpponents(){
   const mon = partnerMonster();
   const base = mon ? mon.level : CONFIG.START_LEVEL;
@@ -1272,7 +1333,7 @@ function trainingOpponents(){
     .filter(f => f.name)
     .map((f, i) => ({
       form: f,
-      level: clamp(base - 2 + (i % 5), 1, 100)
+      level: clamp(base - 2 + (i % 5), CONFIG.MIN_LEVEL, CONFIG.MAX_LEVEL)
     }));
 }
 
@@ -1336,25 +1397,27 @@ function renderMonsterDetail(uid){
   const isPartner = mon.uid === S.partnerUid;
   const st = desc.stats;
 
-  // 招式：依等級解鎖，同時只能使用四招
+  // 招式：只顯示目前已解鎖可用的招式；四招為上限，解鎖第 5 招起需選擇放棄
   const ss = skillState(mon);
   const eqIds = ss.equipped.map(x => x.skill.id);
-  const skillHtml = ss.all.length
-    ? ss.all.map(x => {
-        const s = x.skill;
-        const isEq = eqIds.indexOf(s.id) > -1;
-        return '<div class="skill-row' + (x.unlocked ? '' : ' locked') + (isEq ? ' equipped' : '') + '">'
-          + '<div class="skill-top"><b>' + s.name
-          +   (isEq ? '<span class="skill-slot">出戰 ' + (eqIds.indexOf(s.id) + 1) + '</span>' : '')
-          +   (x.unlocked ? '' : '<span class="skill-lock">Lv.' + x.unlock + ' 解鎖</span>')
-          + '</b>'
-          +   '<span class="skill-pow">威力 ' + s.power + '・命中 ' + s.acc + '%</span></div>'
-          + '<em>' + s.effect + '</em></div>';
-      }).join('')
-      + '<div class="note">招式槽 ' + ss.slotCount + ' 個，已解鎖 ' + ss.unlocked.length
-      + ' 個；每隻精靈同時只能使用 ' + SKILL_SLOTS + ' 招。'
-      + (ss.full ? '已解鎖超過 ' + SKILL_SLOTS + ' 招，目前出戰的是前 ' + SKILL_SLOTS + ' 招。' : '')
+  const skillHtml = ss.unlocked.length
+    ? '<div class="skill-list" style="--c1:' + desc.element.c1 + '">'
+      + ss.unlocked.map(x => {
+          const s = x.skill;
+          const i = eqIds.indexOf(s.id);
+          return '<div class="skill-row' + (i > -1 ? ' equipped' : '') + '">'
+            + '<div class="skill-top"><b>' + s.name
+            +   (i > -1 ? '<span class="skill-slot">出戰 ' + (i + 1) + '</span>' : '')
+            + '</b>'
+            +   '<span class="skill-pow">威力 ' + s.power + '・命中 ' + s.acc + '%</span></div>'
+            + '<em>' + s.effect + '</em></div>';
+        }).join('')
       + '</div>'
+      + (ss.needChoice
+          ? '<button class="btn primary small" data-action="skill-pick" data-uid="' + mon.uid + '">'
+            + '有新招式！選擇放棄哪一招</button>'
+          : '<div class="note">可用招式 ' + ss.unlocked.length + ' 個，'
+            + '每隻精靈同時只能使用 ' + SKILL_SLOTS + ' 招。</div>')
     : '<div class="note">此精靈尚未建立招式資料。</div>';
 
   openSheet(desc.form.name, ''
@@ -1386,6 +1449,66 @@ function renderMonsterDetail(uid){
     + skillHtml
     + '<button class="btn ghost" data-action="box-back">返回收集盒</button>'
   );
+}
+
+/* ---------- 15c. 選擇出戰招式（放棄其中一招） ---------- */
+let pickUid = null;
+let pickSel = [];     // 目前畫面上勾選的招式編號
+
+function renderSkillPick(uid){
+  const mon = S.monsters.find(m => m.uid === uid);
+  if (!mon) return;
+  pickUid = uid;
+  pickSel = skillState(mon).equipped.map(x => x.skill.id).slice();
+  paintSkillPick();
+}
+
+function paintSkillPick(){
+  const mon = S.monsters.find(m => m.uid === pickUid);
+  if (!mon) return;
+  const desc = describe(mon);
+  const ss   = skillState(mon);
+  const counts = pickSel.length;
+
+  const list = ss.unlocked.map(x => {
+    const s = x.skill;
+    const on = pickSel.indexOf(s.id) > -1;
+    return '<button class="skill-pick' + (on ? ' on' : '') + '" data-pick="' + s.id + '"'
+      + ' style="--c1:' + desc.element.c1 + '">'
+      + '<div class="skill-pick-top"><b>' + s.name + '</b>'
+      +   '<span class="skill-pick-mark">' + (on ? '出戰' : '後備') + '</span></div>'
+      + '<div class="skill-pick-sub">威力 ' + s.power + '・命中 ' + s.acc + '%</div>'
+      + '<em>' + s.effect + '</em></button>';
+  }).join('');
+
+  openSheet('選擇出戰招式', ''
+    + '<div class="note">' + desc.form.name + ' 已解鎖 ' + ss.unlocked.length
+    + ' 個招式，但同時只能使用 ' + SKILL_SLOTS + ' 招。<br>'
+    + '請選擇要出戰的 ' + SKILL_SLOTS + ' 招，其餘會成為後備。</div>'
+    + '<div class="pick-count' + (counts === SKILL_SLOTS ? ' ok' : '') + '">'
+    +   '已選 ' + counts + ' / ' + SKILL_SLOTS + '</div>'
+    + '<div class="skill-pick-list">' + list + '</div>'
+    + '<button class="btn primary" id="btn-skill-confirm"' + (counts === SKILL_SLOTS ? '' : ' disabled') + '>'
+    +   '確定</button>'
+    + '<button class="btn ghost" data-action="box-back">返回收集盒</button>'
+  );
+}
+
+function toggleSkillPick(id){
+  const pos = pickSel.indexOf(id);
+  if (pos > -1) pickSel.splice(pos, 1);
+  else if (pickSel.length < SKILL_SLOTS) pickSel.push(id);
+  else { toast('已選滿 ' + SKILL_SLOTS + ' 招，請先取消一個'); return; }
+  paintSkillPick();
+}
+
+function confirmSkillPick(){
+  const mon = S.monsters.find(m => m.uid === pickUid);
+  if (!mon) return;
+  if (pickSel.length !== SKILL_SLOTS){ toast('請選擇 ' + SKILL_SLOTS + ' 個招式'); return; }
+  setEquippedSkills(mon, pickSel.slice());
+  toast('出戰招式已更新');
+  renderMonsterDetail(mon.uid);
 }
 
 /* ---------- 16. 圖鑑 ---------- */
