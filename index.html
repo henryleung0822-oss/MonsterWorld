@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+a<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -587,7 +587,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
         <button class="btn primary" id="btn-new">開始新冒險</button>
         <button class="btn ghost" id="btn-continue" hidden>繼續冒險</button>
       </div>
-      <div class="ver">v0.3.1 ・ 對戰系統</div>
+      <div class="ver">v0.3.2 ・ 對戰系統</div>
     </section>
 
     <!-- ========== 選擇主角 ========== -->
@@ -825,12 +825,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 <script>
 "use strict";
 /* ============================================================
-   異世界精靈 Monster World — v0.3.1
+   異世界精靈 Monster World — v0.3.2
    ============================================================ */
 
 /* ---------- 0. 可調參數 ---------- */
 const CONFIG = {
-  VERSION:'0.3.1',
+  VERSION:'0.3.2',
   SAVE_KEY:'monsterworld.save.v1',
   START_COINS:1000,
   START_LEVEL:5,
@@ -1406,7 +1406,6 @@ function renderMain(){
   const mon = partnerMonster();
   const desc = describe(mon);
 
-  // 主介面背景依主角性別使用 background_boy.jpg / background_girl.jpg
   setBg($('#main-bg'), S.player.gender === 'girl' ? BG.girlBg : BG.boyBg);
   $('#coins').textContent = nf(S.player.coins);
 
@@ -1919,6 +1918,7 @@ function elementMultiplier(atkEl, defEl){
   return 1;
 }
 
+/* 建立敵方：回傳物件新增 famKey 與 roll，讓捕獲後能被 describe() 正確解析 */
 function makeFoe(baseFormId, level, useJitter){
   const baseForm = FORM_MAP[baseFormId];
   if (!baseForm) return null;
@@ -1937,11 +1937,13 @@ function makeFoe(baseFormId, level, useJitter){
 
   return {
     baseFormId: baseFormId,
+    famKey: fam.key,           // 修正：捕獲後用此作為新精靈的 dex
     formId: actualFormId,
     form: desc.form,
     element: fam.element,
     level: level,
     desc: desc,
+    roll: roll,                // 修正：捕獲後沿用敵方擲出的隨機值
     skills: chosen.map(id => SKILLS[id]).filter(Boolean),
     hpMax: desc.stats.hp,
     hpNow: desc.stats.hp
@@ -2242,7 +2244,7 @@ function useItem(key){
   }
 }
 
-/* ---------- 捕獲 ---------- */
+/* ---------- 捕獲（修正：使用 foe.famKey 與 foe.roll，捕獲後可正常顯示） ---------- */
 function tryCapture(){
   if (!S || !S.items.ball || S.items.ball <= 0) return;
   const foe = B.foe;
@@ -2260,10 +2262,10 @@ function tryCapture(){
   if (success){
     const newMon = {
       uid: uid(),
-      dex: foe.famKey,
+      dex: foe.famKey || (foe.desc && foe.desc.fam && foe.desc.fam.key), // 修正：取家族鍵
       level: foe.level,
       exp: 0,
-      roll: foe.desc.roll || rollStats(),
+      roll: foe.roll || (foe.desc && foe.desc.roll) || rollStats(),
       caughtAt: Date.now()
     };
     S.monsters.push(newMon);
@@ -2407,7 +2409,8 @@ function renderAimPanel(){
     let p = a.mid + a.amp * tri;
     p = clamp(p, Math.min(a.P, a.Q), Math.max(a.P, a.Q));
     const ratio = (a.P - a.Q) > 0 ? (p - a.Q) / (a.P - a.Q) : 0.5;
-    const op = 0.08 + 0.92 * clamp(ratio, 0, 1);
+    // 顏色對比反轉：高百分比淺白、低百分比屬性色
+    const op = 1 - 0.92 * clamp(ratio, 0, 1);
 
     segs.push('<path d="M ' + x0 + ' ' + y0
       + ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x1 + ' ' + y1 + '"'
