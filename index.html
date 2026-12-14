@@ -180,7 +180,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 #btn-settings svg{animation:spin 11s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* 上半部：圖片在左（金幣正下方），屬性/名稱/能力值在右 */
+/* 上半部 */
 .upper{position:relative;z-index:2;flex:0 0 auto;
   display:flex;align-items:flex-start;justify-content:space-between;
   gap:calc(var(--u)*2);
@@ -199,7 +199,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   background:rgba(255,255,255,.95);padding:calc(var(--u)*.3) calc(var(--u)*1.4);
   border-radius:999px;border:1px solid rgba(226,158,58,.36);white-space:nowrap}
 
-/* 名稱下方的經驗值進度 */
 .exp-row{display:flex;align-items:center;gap:calc(var(--u)*1.4)}
 .exp-bar{flex:1;height:calc(var(--u)*2.4);border-radius:999px;overflow:hidden;
   background:rgba(78,105,140,.16);box-shadow:inset 0 1px 2px rgba(52,78,112,.10)}
@@ -224,7 +223,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .stat b{width:calc(var(--u)*7.4);text-align:right;font-size:calc(var(--u)*2.9);
   font-variant-numeric:tabular-nums;font-weight:800;color:#2a3a4c;flex:0 0 auto}
 
-/* 下半部：右方功能按鈕，一行一個 */
+/* 下半部 */
 .lower{position:relative;z-index:2;flex:1;min-height:0;display:flex;
   align-items:flex-end;justify-content:space-between;gap:calc(var(--u)*2);
   padding:calc(var(--u)*2) calc(var(--u)*4.6) calc(var(--u)*3.6)}
@@ -319,7 +318,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .skill-row em{display:block;font-style:normal;font-size:calc(var(--u)*2.5);color:#8496a9;
   margin-top:calc(var(--u)*.6)}
 
-/* 選擇出戰招式 */
 .pick-count{font-size:calc(var(--u)*3);font-weight:800;color:#7a8b9e;text-align:center;
   padding:calc(var(--u)*1) 0;font-variant-numeric:tabular-nums}
 .pick-count.ok{color:#1f7a4d}
@@ -350,7 +348,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   padding:calc(var(--u)*2.2) calc(var(--u)*2.6);border-radius:0 calc(var(--u)*2) calc(var(--u)*2) 0}
 .note b{color:#2b4a6b}
 
-/* 收集盒 / 圖鑑 */
 .list{display:flex;flex-direction:column;gap:calc(var(--u)*2.2)}
 .dex-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*1.8)}
 .dex-cell{position:relative;border-radius:calc(var(--u)*2.2);padding:calc(var(--u)*1.2);
@@ -370,7 +367,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   font-size:calc(var(--u)*2);font-weight:800;padding:0 calc(var(--u)*.8);
   border-radius:999px;background:#2fb96a;color:#ffffff}
 
-/* 確認框 */
 .confirm{display:flex;flex-direction:column;gap:calc(var(--u)*2.4);
   padding:calc(var(--u)*2.6);border-radius:calc(var(--u)*2.8);
   background:rgba(255,240,242,.95);border:1px solid rgba(224,88,98,.42);
@@ -379,7 +375,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .confirm .acts{display:flex;gap:calc(var(--u)*2.2)}
 @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
 
-/* toast */
 #toast{position:absolute;left:50%;bottom:calc(var(--u)*16);transform:translateX(-50%) translateY(calc(var(--u)*2));
   z-index:60;padding:calc(var(--u)*2) calc(var(--u)*4);border-radius:999px;
   background:rgba(28,42,58,.94);border:1px solid rgba(255,255,255,.24);
@@ -399,7 +394,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .battle-topbar{position:relative;z-index:3;display:flex;align-items:center;
   justify-content:space-between;padding:calc(var(--u)*3.2) calc(var(--u)*4.6)}
 
-/* 對戰雙方 */
 .battle-field{position:relative;z-index:2;flex:0 0 auto;
   display:flex;align-items:flex-start;justify-content:space-between;
   padding:calc(var(--u)*1) calc(var(--u)*4.6) 0;gap:calc(var(--u)*2)}
@@ -417,7 +411,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .battle-sprite.miss img{display:none}
 .battle-sprite.miss .miss-fallback{display:block}
 
-/* 敵方精靈左右調轉 */
 .battle-side.right .battle-sprite img{transform:scaleX(-1)}
 .battle-side.right .battle-sprite .miss-fallback{transform:scaleX(-1)}
 
@@ -446,7 +439,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .hp-bar.low>i{background:linear-gradient(90deg,#f87171,#ef4444)}
 .hp-bar.mid>i{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
 
-/* 中間指令列 */
 .battle-commands{position:relative;z-index:2;flex:0 0 auto;
   display:flex;gap:calc(var(--u)*2);
   padding:calc(var(--u)*2.6) calc(var(--u)*4.6) calc(var(--u)*1.6)}
@@ -465,7 +457,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   flex:0 0 auto;color:#4f8ad4;stroke-width:1.8}
 .battle-commands .cmd.run svg{color:#d9534f}
 
-/* 下方正方形框 */
 .battle-box-wrap{position:relative;z-index:2;flex:1;min-height:0;
   display:flex;justify-content:center;align-items:flex-start;
   padding:0 calc(var(--u)*4.6) calc(var(--u)*4.6)}
@@ -479,7 +470,10 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   display:flex;flex-direction:column;gap:calc(var(--u)*2);
   overflow-y:auto}
 
-/* 招式按鈕（四格） */
+.battle-wait{display:flex;align-items:center;justify-content:center;height:100%;
+  font-size:calc(var(--u)*4.4);font-weight:800;color:#7a8b9e;letter-spacing:.12em;
+  text-align:center}
+
 .battle-skills{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2)}
 .battle-skill{display:flex;flex-direction:column;gap:calc(var(--u)*.6);
   padding:calc(var(--u)*1.8) calc(var(--u)*2);
@@ -503,7 +497,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .battle-skill .bs-empty{font-size:calc(var(--u)*2.6);color:#b8c4d2;text-align:center;
   padding:calc(var(--u)*2) 0}
 
-/* 道具列表 */
 .battle-items{display:flex;flex-direction:column;gap:calc(var(--u)*1.6);
   max-height:calc(var(--u)*50);overflow-y:auto;padding-right:calc(var(--u)*.6)}
 .battle-item{display:flex;align-items:center;gap:calc(var(--u)*2);
@@ -525,7 +518,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .battle-item .bi-num{font-size:calc(var(--u)*2.8);font-weight:800;color:#4a6280;
   font-variant-numeric:tabular-nums}
 
-/* 逃走確認 */
 .battle-confirm{padding:calc(var(--u)*2.4);border-radius:calc(var(--u)*2.6);
   background:rgba(255,244,245,.97);border:1px solid rgba(224,88,98,.4);
   display:flex;flex-direction:column;gap:calc(var(--u)*2);
@@ -554,15 +546,14 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .aim-hit.hit{color:#1f7a4d}
 .aim-hit.miss{color:#b45309}
 
-/* 訊息 */
-.battle-msg{position:relative;z-index:2;min-height:calc(var(--u)*6);
+/* 對戰情況（固定高度，不會因內容有無而跳動） */
+.battle-msg{position:relative;z-index:2;flex:0 0 auto;
+  height:calc(var(--u)*11);
   display:flex;align-items:center;justify-content:center;
   padding:0 calc(var(--u)*4.6);
-  font-size:calc(var(--u)*3);font-weight:700;color:#4a6280;text-align:center;
-  line-height:1.5}
-.battle-msg:empty{display:none}
+  font-size:calc(var(--u)*3.5);font-weight:700;color:#3f5670;text-align:center;
+  line-height:1.5;overflow:hidden}
 
-/* 結算 */
 .battle-result{display:flex;flex-direction:column;gap:calc(var(--u)*2.4);
   align-items:stretch;text-align:center;padding:calc(var(--u)*2) 0}
 .battle-result .rt{font-size:calc(var(--u)*6.4);font-weight:900;letter-spacing:.08em}
@@ -574,6 +565,15 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   border-bottom:1px solid rgba(78,105,140,.12)}
 .battle-result .rline b{color:#22303f;font-weight:800;
   font-variant-numeric:tabular-nums}
+
+.battle-log-row{display:flex;justify-content:space-between;gap:calc(var(--u)*2);
+  font-size:calc(var(--u)*3);color:#5d6f83;
+  padding:calc(var(--u)*1.2) calc(var(--u)*1.4);
+  border-bottom:1px solid rgba(78,105,140,.10)}
+.battle-log-row b{color:#22303f;font-weight:800;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.battle-log-row.me{border-left:3px solid rgba(59,130,246,.55)}
+.battle-log-row.foe{border-left:3px solid rgba(239,68,68,.55)}
 </style>
 </head>
 <body>
@@ -587,7 +587,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
         <button class="btn primary" id="btn-new">開始新冒險</button>
         <button class="btn ghost" id="btn-continue" hidden>繼續冒險</button>
       </div>
-      <div class="ver">v0.2.2 ・ 對戰系統</div>
+      <div class="ver">v0.2.4 ・ 對戰系統</div>
     </section>
 
     <!-- ========== 選擇主角 ========== -->
@@ -739,7 +739,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
       </header>
 
       <div class="battle-field">
-        <!-- 己方：左 -->
         <div class="battle-side left">
           <div class="battle-sprite" id="b-mysprite">
             <img alt=""><span class="miss-fallback">?</span>
@@ -759,7 +758,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
           </div>
         </div>
 
-        <!-- 敵方：右（圖片左右調轉） -->
         <div class="battle-side right">
           <div class="battle-sprite" id="b-foesprite">
             <img alt=""><span class="miss-fallback">?</span>
@@ -827,12 +825,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 <script>
 "use strict";
 /* ============================================================
-   異世界精靈 Monster World — v0.2.2（對戰系統）
+   異世界精靈 Monster World — v0.2.4（對戰系統）
    ============================================================ */
 
 /* ---------- 0. 可調參數 ---------- */
 const CONFIG = {
-  VERSION:'0.2.2',
+  VERSION:'0.2.4',
   SAVE_KEY:'monsterworld.save.v1',
   START_COINS:1000,
   START_LEVEL:5,
@@ -846,11 +844,10 @@ const CONFIG = {
   LOSE_COST:10,
   AIM_BASE:36,
   AIM_PERIOD:6,
-  // 敵方自動出招間隔參數
   FOE_T_MIN:2,
   FOE_T_MAX:5,
-  FOE_B_MIN:0.2,
-  FOE_B_MAX:1.0
+  FOE_B_MIN:0.5,
+  FOE_B_MAX:1.5
 };
 
 /* ---------- 1. 素材路徑 ---------- */
@@ -1435,6 +1432,10 @@ sheet.addEventListener('click', e => {
   const pickEl = e.target.closest('[data-pick]');
   if (pickEl){ toggleSkillPick(pickEl.dataset.pick); return; }
   if (e.target.closest('#btn-skill-confirm')){ confirmSkillPick(); return; }
+
+  const monCard = e.target.closest('.mon-card[data-uid]');
+  if (monCard){ renderMonsterDetail(monCard.dataset.uid); return; }
+
   const act = e.target.closest('[data-action]');
   if (!act) return;
   const a = act.dataset.action;
@@ -1527,34 +1528,34 @@ function trainingOpponents(){
   const base = mon ? mon.level : CONFIG.START_LEVEL;
   return DEX_FORMS
     .filter(f => f.name)
-    .map((f, i) => ({
-      form: f,
-      level: clamp(base - 2 + (i % 5), CONFIG.MIN_LEVEL, CONFIG.MAX_LEVEL)
-    }));
+    .map((f, i) => {
+      const level = clamp(base - 2 + (i % 5), CONFIG.MIN_LEVEL, CONFIG.MAX_LEVEL);
+      const desc = describe({dex: f.famKey, level: level, roll: ZERO_ROLL});
+      return { baseForm: f, level: level, desc: desc };
+    });
 }
 
 function renderTraining(){
   const list = trainingOpponents();
   const cards = list.map(o => {
-    const desc = describe({dex: o.form.famKey, level: o.level});
-    const el = ELEMENTS[o.form.element];
-    return '<button class="mon-card" data-train="' + o.form.id + '">'
+    const el = ELEMENTS[o.baseForm.element];
+    return '<button class="mon-card" data-train="' + o.baseForm.id + '" data-level="' + o.level + '">'
       + '<div class="sprite-box" style="width:calc(var(--u)*15);height:calc(var(--u)*15)">'
-      +   '<img src="' + monImg(o.form.id) + '" alt="" onerror="spriteErr(this)">'
+      +   '<img src="' + monImg(o.desc.form.id) + '" alt="" onerror="spriteErr(this)">'
       + '</div>'
       + '<div class="mon-info">'
       +   '<div class="mon-line1">'
       +     '<span class="chip" style="--c1:' + el.c1 + '">' + el.name + '</span>'
-      +     '<span class="mon-name">' + o.form.name + '</span>'
+      +     '<span class="mon-name">' + o.desc.form.name + '</span>'
       +     '<span class="mon-lv">Lv.' + o.level + '</span>'
       +   '</div>'
-      +   miniBars(desc, o.level)
+      +   miniBars(o.desc, o.level)
       + '</div></button>';
   }).join('');
 
   openSheet('訓練所', ''
     + '<div class="note">選擇練習對手進行對戰。戰勝可獲得經驗值與金幣，'
-    + '失敗不會失去精靈。<br>對戰結束後，精靈血量會回復至滿血。</div>'
+    + '失敗不會失去精靈。<br>對戰結束並返回後，精靈血量會回復至滿血。</div>'
     + '<div class="list">' + cards + '</div>'
   );
 }
@@ -1563,7 +1564,7 @@ function renderTraining(){
 function renderWorld(){
   openSheet('異世界', ''
     + '<div class="note">踏入異世界，遭遇野生精靈。<br>'
-    + '在異世界中，戰後精靈血量不會自動回復，需要道具或離開異世界才能恢復。</div>'
+    + '戰鬥結束並返回後，精靈血量會回復至滿血。</div>'
     + '<button class="btn primary" data-world-battle="wild">探索草原（遭遇野生精靈）</button>'
     + '<div class="note">地圖系統尚未實裝，目前為簡易遭遇入口。</div>'
   );
@@ -1771,22 +1772,25 @@ function elementMultiplier(atkEl, defEl){
   return 1;
 }
 
-function makeFoe(formId, level){
-  const form = FORM_MAP[formId];
-  if (!form) return null;
-  const fam = DEX_MAP[form.famKey];
-  const famKey = fam.key;
-  const ids = FORM_SKILLS[famKey] || [];
+function makeFoe(baseFormId, level){
+  const baseForm = FORM_MAP[baseFormId];
+  if (!baseForm) return null;
+  const fam = DEX_MAP[baseForm.famKey];
+  if (!fam) return null;
+  const roll = {hp:0,atk:0,def:0,spd:0,charm:0};
+  const desc = describe({dex: fam.key, level: level, roll: roll});
+  const actualFormId = desc.form.id;
+
+  const ids = FORM_SKILLS[fam.key] || [];
   const unlocked = ids.map((id, i) => ({id, unlock: SKILL_UNLOCK[i] || 1}))
     .filter(x => level >= x.unlock)
     .map(x => x.id);
   const shuffled = unlocked.slice().sort(() => Math.random() - 0.5);
   const chosen = shuffled.slice(0, Math.min(4, shuffled.length));
-  const roll = {hp:0,atk:0,def:0,spd:0,charm:0};
-  const desc = describe({dex: famKey, level: level, roll: roll});
+
   return {
-    famKey: famKey,
-    formId: formId,
+    baseFormId: baseFormId,
+    formId: actualFormId,
     form: desc.form,
     element: fam.element,
     level: level,
@@ -1807,15 +1811,18 @@ const B = {
   foe: null,
   myHp: 0, myHpMax: 0,
   foeHp: 0, foeHpMax: 0,
-  cmd: 'skill',
+  cmd: null,
   selectedSkill: null,
   busy: false,
   aim: null,
   result: null,
   msg: '',
-  // 敵方自動出招計時器
+  started: false,
   foeTimer: null,
-  foeNextAt: 0
+  foeNextAt: 0,
+  foeRemaining: null,
+  log: [],
+  startTime: 0
 };
 
 function startBattle(mode, foeFormId, foeLevel){
@@ -1831,6 +1838,9 @@ function startBattle(mode, foeFormId, foeLevel){
   const foe = makeFoe(foeFormId, foeLevel);
   if (!foe){ toast('無法建立對手'); return; }
 
+  stopAim();
+  stopFoeTimer();
+
   B.active = true;
   B.mode = mode;
   B.myMon = mon;
@@ -1838,20 +1848,20 @@ function startBattle(mode, foeFormId, foeLevel){
   B.mySkills = mySkillState.equipped.map(x => x.skill);
   B.foe = foe;
   B.myHpMax = myDesc.stats.hp;
-  if (mode === 'training' || typeof mon.hpNow !== 'number' || mon.hpNow === null){
-    B.myHp = B.myHpMax;
-  } else {
-    B.myHp = clamp(mon.hpNow, 0, B.myHpMax);
-  }
+  B.myHp = B.myHpMax;
   B.foeHpMax = foe.hpMax;
   B.foeHp = foe.hpMax;
-  B.cmd = 'skill';
+  B.cmd = null;
   B.selectedSkill = null;
   B.busy = false;
   B.result = null;
   B.msg = '';
-  stopAim();
-  stopFoeTimer();
+  B.started = false;
+  B.foeTimer = null;
+  B.foeNextAt = 0;
+  B.foeRemaining = null;
+  B.log = [];
+  B.startTime = Date.now();
 
   if (S){
     if (!S.dexSeen) S.dexSeen = {};
@@ -1860,8 +1870,6 @@ function startBattle(mode, foeFormId, foeLevel){
 
   renderBattle();
   go('s-battle');
-  // 敵方獨立計時出招
-  scheduleFoeTurn();
 }
 
 function endBattle(){
@@ -1871,12 +1879,12 @@ function endBattle(){
   B.busy = false;
   B.aim = null;
   B.result = null;
+  B.cmd = null;
+  B.started = false;
+  B.foeRemaining = null;
 
-  if (B.mode === 'training' && B.myMon){
-    B.myMon.hpNow = null;
-  } else if (B.mode === 'wild' && B.myMon){
-    B.myMon.hpNow = B.myHp;
-  }
+  if (B.myMon) B.myMon.hpNow = null;
+
   save();
   renderMain();
   go('s-main');
@@ -1940,6 +1948,11 @@ function renderBattleBox(){
     return;
   }
 
+  if (B.cmd === null){
+    box.innerHTML = '<div class="battle-wait">請選擇行動</div>';
+    return;
+  }
+
   if (B.cmd === 'skill'){
     const el = B.myDesc.element;
     const cells = [];
@@ -1995,15 +2008,30 @@ function renderBattleResult(){
     + '<div class="rline"><span>獲得經驗值</span><b>' + nf(r.exp) + '</b></div>'
     + (r.coins ? '<div class="rline"><span>金幣變動</span><b>' + (r.coins > 0 ? '+' : '') + nf(r.coins) + '</b></div>' : '')
     + '<div class="rline"><span>對戰模式</span><b>' + (B.mode === 'training' ? '訓練所' : '異世界') + '</b></div>'
-    + '<button class="btn primary" data-bcmd="leave-battle">返回</button>'
+    + '<button class="btn ghost small" data-bcmd="show-log">對戰詳情</button>'
+    + '<button class="btn primary" data-bcmd="leave-battle">返回（精靈回復滿血）</button>'
     + '</div>';
 }
 
 $('.battle-commands').addEventListener('click', e => {
   const btn = e.target.closest('[data-cmd]');
   if (!btn || B.busy || B.result) return;
-  B.cmd = btn.dataset.cmd;
+  const newCmd = btn.dataset.cmd;
+  if (newCmd === B.cmd) return;
+
+  B.cmd = newCmd;
   B.selectedSkill = null;
+
+  if (newCmd === 'skill'){
+    if (!B.started){
+      B.started = true;
+      scheduleFoeTurn();
+    } else {
+      resumeFoeTimer();
+    }
+  } else {
+    pauseFoeTimer();
+  }
   renderBattle();
 });
 
@@ -2022,11 +2050,30 @@ $('#battle-box').addEventListener('click', e => {
   const bcmd = e.target.closest('[data-bcmd]');
   if (bcmd){
     const c = bcmd.dataset.bcmd;
-    if (c === 'cancel-run'){ B.cmd = 'skill'; renderBattle(); }
+    if (c === 'cancel-run'){
+      B.cmd = 'skill';
+      resumeFoeTimer();
+      renderBattle();
+    }
     if (c === 'confirm-run') doRun();
     if (c === 'leave-battle') endBattle();
+    if (c === 'show-log') showBattleLog();
   }
 });
+
+function showBattleLog(){
+  if (!B.log || !B.log.length){ toast('沒有對戰記錄'); return; }
+  const rows = B.log.map(e => {
+    const who = e.who === 'me' ? '我方' : '敵方';
+    const cls = e.who === 'me' ? 'me' : 'foe';
+    const time = e.time.toFixed(1) + 's';
+    const aim = (e.aim !== undefined) ? '（準繩度 ' + Math.round(e.aim * 100) + '%）' : '';
+    return '<div class="battle-log-row ' + cls + '">'
+      + '<span>' + time + '・' + who + ' ' + e.skill + aim + '</span>'
+      + '<b>' + e.dmg + ' 傷害</b></div>';
+  }).join('');
+  openSheet('對戰詳情', '<div class="note">按發生時間排序</div>' + rows);
+}
 
 function useItem(key){
   if (!S || !S.items || !S.items[key]) return;
@@ -2059,12 +2106,19 @@ function doRun(){
   renderBattle();
 }
 
-/* ---------- 18c. 瞄準（準繩度圓環） ---------- */
+/* ---------- 18c. 瞄準 ---------- */
 function stopAim(){
   if (B.aim && B.aim.raf){
     cancelAnimationFrame(B.aim.raf);
     B.aim.raf = null;
   }
+}
+
+function triangleWave(x){
+  const f = ((x % 1) + 1) % 1;
+  if (f < 0.25) return 4 * f;
+  if (f < 0.75) return 2 - 4 * f;
+  return 4 * f - 4;
 }
 
 function beginAim(skill){
@@ -2073,51 +2127,78 @@ function beginAim(skill){
   B.selectedSkill = skill;
   B.cmd = 'skill';
 
-  const n = Math.max(1, Math.round(CONFIG.AIM_BASE * (50 / Math.max(1, skill.acc))));
-
+  const N = Math.max(1, skill.acc);
   const mySpd = B.myDesc.stats.spd;
   const foeSpd = B.foe.desc.stats.spd;
-  const period = Math.max(0.35, CONFIG.AIM_PERIOD
-    * (1 + mySpd / 600)
-    * (1 - foeSpd / 600));
+  let P = Math.round(N * (1 + mySpd / 1000));
+  let Q = Math.round(N * (1 - foeSpd / 800));
+  if (P < Q){ const t = P; P = Q; Q = t; }
+  P = Math.max(1, P);
+  Q = Math.max(0, Math.min(Q, P - 1 < 0 ? 0 : Q));
+  const R = 1 + Math.floor(Math.random() * 3);
+  const A = Q + Math.floor(Math.random() * (P - Q + 1));
+  const mid = (P + Q) / 2;
+  const amp = (P - Q) / 2;
 
-  const start = performance.now();
-  const totalMs = period * 1000;
+  let phase = 0;
+  if (amp > 0){
+    const k = clamp((A - mid) / amp, -1, 1);
+    const candidates = [];
+    if (k >= 0) candidates.push(k / 4);
+    if (k <= 0) candidates.push(1 + k / 4);
+    candidates.push((2 - k) / 4);
+    phase = candidates[Math.floor(Math.random() * candidates.length)];
+  }
 
   B.aim = {
-    skill, n, period, start, totalMs,
-    pct: 100, raf: null
+    skill, N, P, Q, R, A, phase, mid, amp,
+    start: performance.now(),
+    raf: null,
+    pct: A
   };
 
   renderAimPanel();
   tickAim();
 }
 
+function aimPctAt(elapsedMs){
+  const a = B.aim;
+  if (!a) return 0;
+  const angle = elapsedMs / 6000 * 360;
+  const u = angle / 360 * a.R + a.phase;
+  const tri = triangleWave(u);
+  let p = a.mid + a.amp * tri;
+  p = Math.round(p);
+  p = clamp(p, Math.min(a.P, a.Q), Math.max(a.P, a.Q));
+  return p;
+}
+
 function tickAim(){
   if (!B.aim) return;
-  const now = performance.now();
-  let t = (now - B.aim.start) / B.aim.totalMs;
-  if (t > 1) t = t % 1;
+  const elapsed = performance.now() - B.aim.start;
 
-  const angleDeg = t * 360;
-  const segDeg = 360 / B.aim.n;
-  let distSeg = angleDeg / segDeg;
-  distSeg = Math.abs(((distSeg + 0.5) % B.aim.n) - 0.5);
-  const half = B.aim.n / 2;
-  const pct = clamp(100 * (1 - distSeg / half), 0, 100);
+  if (elapsed >= 6000){
+    stopAim();
+    const skill = B.selectedSkill;
+    B.aim = null;
+    B.busy = true;
+    resolvePlayerAttack(skill, 0);
+    return;
+  }
 
+  const pct = aimPctAt(elapsed);
   B.aim.pct = pct;
-  updateAimUI();
+  const angle = elapsed / 6000 * 360;
+  updateAimUI(angle, pct);
   B.aim.raf = requestAnimationFrame(tickAim);
 }
 
 function renderAimPanel(){
   const box = $('#battle-box');
   const el = B.myDesc.element;
-  const s = B.aim.skill;
-  const n = B.aim.n;
+  const a = B.aim;
   const segs = [];
-  const segCount = Math.max(1, Math.round(n));
+  const segCount = 72;
   const step = 360 / segCount;
 
   for (let i = 0; i < segCount; i++){
@@ -2128,9 +2209,15 @@ function renderAimPanel(){
     const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
     const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
     const large = (step > 180) ? 1 : 0;
-    const dist = Math.min(i, segCount - i) / (segCount / 2);
-    const ratio = clamp(1 - dist, 0, 1);
-    const op = 0.16 + 0.64 * ratio;
+
+    const centerAngle = (i + 0.5) * step;
+    const u = centerAngle / 360 * a.R + a.phase;
+    const tri = triangleWave(u);
+    let p = a.mid + a.amp * tri;
+    p = clamp(p, Math.min(a.P, a.Q), Math.max(a.P, a.Q));
+    const ratio = (a.P - a.Q) > 0 ? (p - a.Q) / (a.P - a.Q) : 0.5;
+    const op = 0.16 + 0.68 * clamp(ratio, 0, 1);
+
     segs.push('<path d="M ' + x0 + ' ' + y0
       + ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x1 + ' ' + y1 + '"'
       + ' fill="none" stroke="' + el.c1 + '" stroke-width="6"'
@@ -2147,38 +2234,33 @@ function renderAimPanel(){
     +     '</g>'
     +   '</svg>'
     +   '<div class="aim-center">'
-    +     '<div class="pct" id="aim-pct">100%</div>'
+    +     '<div class="pct" id="aim-pct">' + a.A + '%</div>'
     +     '<div class="lbl">準繩度</div>'
     +   '</div>'
     + '</div>'
-    + '<div class="aim-hint">按「出手」停下圓環，<b>' + s.name + '</b>・命中 ' + s.acc + '%</div>'
+    + '<div class="aim-hint"><b>' + a.skill.name + '</b>・命中 ' + a.skill.acc + '%<br>6 秒內按「出手」定格</div>'
     + '<button class="btn primary" id="btn-aim-fire">出手！</button>'
     + '</div>';
 
   $('#btn-aim-fire').addEventListener('click', fireWithAim);
-  updateAimUI();
+  updateAimUI(0, a.A);
 }
 
-function updateAimUI(){
-  if (!B.aim) return;
-  const pct = B.aim.pct;
+function updateAimUI(angle, pct){
   const pctEl = $('#aim-pct');
   if (pctEl) pctEl.textContent = Math.round(pct) + '%';
   const pointer = $('#aim-pointer');
   if (pointer){
-    const now = performance.now();
-    let t = (now - B.aim.start) / B.aim.totalMs;
-    if (t > 1) t = t % 1;
-    const angle = t * 360 - 90;
-    pointer.setAttribute('transform', 'rotate(' + angle + ' 50 50)');
+    const rot = angle - 90;
+    pointer.setAttribute('transform', 'rotate(' + rot + ' 50 50)');
   }
 }
 
 function fireWithAim(){
   if (!B.aim || !B.selectedSkill) return;
-  stopAim();
   const pct = clamp(B.aim.pct, 0, 100) / 100;
-  const skill = B.aim.skill;
+  const skill = B.selectedSkill;
+  stopAim();
   B.aim = null;
   B.busy = true;
   resolvePlayerAttack(skill, pct);
@@ -2186,52 +2268,77 @@ function fireWithAim(){
 
 /* ---------- 18d. 結算玩家攻擊 ---------- */
 function resolvePlayerAttack(skill, aimRatio){
+  if (!skill){ B.busy = false; renderBattle(); return; }
+  // 結算期間暫停敵方計時
+  pauseFoeTimer();
+
   const atk = B.myDesc.stats.atk;
   const foeDef = B.foe.desc.stats.def;
   const elMul = elementMultiplier(B.myDesc.element.key, B.foe.element);
 
-  let dmg = atk * (skill.power / 100) * (1 - foeDef / 1000) * elMul * aimRatio;
-  dmg = Math.max(1, Math.round(dmg));
+  let raw = atk * (skill.power / 100) * (1 - foeDef / 1000) * elMul * aimRatio;
+  let dmg = Math.max(0, Math.round(raw));
 
   B.foeHp = Math.max(0, B.foeHp - dmg);
+  const hit = aimRatio > 0 && dmg > 0;
   B.msg = '我方 ' + B.myDesc.form.name + ' 使用「' + skill.name + '」，'
-        + '造成 ' + dmg + ' 點傷害。';
+        + (hit ? '造成 ' + dmg + ' 點傷害。' : '未能命中。');
+
+  B.log.push({
+    who: 'me',
+    skill: skill.name,
+    dmg: dmg,
+    aim: aimRatio,
+    time: (Date.now() - B.startTime) / 1000
+  });
 
   updateHpBar('foe', B.foeHp, B.foeHpMax);
   $('#b-msg').textContent = B.msg;
 
   const box = $('#battle-box');
-  const hit = aimRatio >= 0.2;
   box.innerHTML = '<div class="aim-hit ' + (hit ? 'hit' : 'miss') + '">'
-    + (hit ? '命中！' : '失誤…') + '</div>'
-    + '<div class="note">準繩度 ' + Math.round(aimRatio * 100) + '%，造成 ' + dmg + ' 點傷害。</div>';
+    + (hit ? '命中！' : '失誤…') + '</div>';
 
   if (B.foeHp <= 0){
-    setTimeout(() => winBattle(), 650);
+    setTimeout(() => winBattle(), 700);
     return;
   }
-  // 恢復玩家操作（敵方會按自己的計時器繼續出招）
+
+  // 命中後回到「請選擇行動」，由玩家重新選擇招式/道具/逃走
   setTimeout(() => {
     if (!B.active || B.result) return;
     B.busy = false;
-    B.cmd = 'skill';
+    B.cmd = null;
     B.selectedSkill = null;
-    B.msg = '';
+    // 不清空 B.msg：保留最新的戰況描述
     renderBattle();
-  }, 600);
+    // 回到選擇畫面時暫停敵方計時，待玩家再次選擇招式才恢復
+    pauseFoeTimer();
+  }, 800);
 }
 
-/* ---------- 18e. 敵方自動出招（每 t 秒） ----------
-   t = A * (1 + 敵速/600) * (1 - 己速/600)
-   A 為 2~5 之間的一位小數（隨機）
-   傷害 = 敵方攻擊 * (威力/100) * (1 - 己方防禦/1000) * 屬性效果 * B
-   B 為 0.2~1.00 之間的兩位小數（隨機）
------------------------------------------------------------- */
+/* ---------- 18e. 敵方自動出招 ---------- */
 function stopFoeTimer(){
   if (B.foeTimer){
     clearTimeout(B.foeTimer);
     B.foeTimer = null;
   }
+}
+
+function pauseFoeTimer(){
+  if (!B.foeTimer) return;
+  B.foeRemaining = Math.max(200, B.foeNextAt - Date.now());
+  clearTimeout(B.foeTimer);
+  B.foeTimer = null;
+}
+
+function resumeFoeTimer(){
+  if (!B.started || B.result) return;
+  if (B.foeTimer) return;
+  const delay = B.foeRemaining || 1000;
+  B.foeRemaining = null;
+  B.foeNextAt = Date.now() + delay;
+  B.foeTimer = setTimeout(() => { B.foeTimer = null; foeTurn(); }, delay);
 }
 
 function scheduleFoeTurn(){
@@ -2240,9 +2347,8 @@ function scheduleFoeTurn(){
 
   const foeSpd = B.foe.desc.stats.spd;
   const mySpd = B.myDesc.stats.spd;
-  // A：2~5 一位小數（例如 2.3、4.7）
   const A = Math.round((CONFIG.FOE_T_MIN + Math.random() * (CONFIG.FOE_T_MAX - CONFIG.FOE_T_MIN)) * 10) / 10;
-  let t = A * (1 + foeSpd / 600) * (1 - mySpd / 600);
+  let t = A * (1 - foeSpd / 600) * (1 + mySpd / 600);
   if (!isFinite(t) || t < 0.4) t = 0.4;
 
   B.foeNextAt = Date.now() + t * 1000;
@@ -2264,7 +2370,6 @@ function foeTurn(){
   }
   const skill = skills[Math.floor(Math.random() * skills.length)];
 
-  // B：0.2~1.00 兩位小數（含 1.00）
   const Bv = Math.round((CONFIG.FOE_B_MIN + Math.random() * (CONFIG.FOE_B_MAX - CONFIG.FOE_B_MIN)) * 100) / 100;
 
   const atk = foe.desc.stats.atk;
@@ -2276,26 +2381,21 @@ function foeTurn(){
   B.myHp = Math.max(0, B.myHp - dmg);
   B.msg = '敵方 ' + foe.form.name + ' 使用「' + skill.name + '」，'
         + '造成 ' + dmg + ' 點傷害。';
+
+  B.log.push({
+    who: 'foe',
+    skill: skill.name,
+    dmg: dmg,
+    time: (Date.now() - B.startTime) / 1000
+  });
+
   updateHpBar('my', B.myHp, B.myHpMax);
   $('#b-msg').textContent = B.msg;
 
-  // 若玩家正在瞄準，不打斷圓環；只在下方框顯示提示
-  if (!B.busy || B.aim){
-    const box = $('#battle-box');
-    if (box && !B.result){
-      // 如果正在瞄準，不覆蓋圓環
-      if (!B.aim){
-        box.innerHTML = '<div class="aim-hit miss">敵方出手！</div>'
-          + '<div class="note">' + B.msg + '</div>';
-      }
-    }
-  }
-
   if (B.myHp <= 0){
-    setTimeout(() => loseBattle(), 500);
+    setTimeout(() => loseBattle(), 550);
     return;
   }
-  // 繼續下一次敵方出招
   scheduleFoeTurn();
 }
 
@@ -2305,6 +2405,7 @@ function winBattle(){
   stopAim();
   stopFoeTimer();
   B.busy = true;
+  B.aim = null;
 
   let exp = 0;
   if (B.mode === 'training'){
@@ -2331,10 +2432,6 @@ function winBattle(){
   if (gainRes.levels > 0) B.msg += ' 升級了 ' + gainRes.levels + ' 級！';
   if (gainRes.evolved) B.msg += ' 並且進化了！';
 
-  if (B.mode === 'training'){
-    B.myHp = B.myHpMax;
-  }
-
   save();
   renderBattle();
 }
@@ -2344,6 +2441,7 @@ function loseBattle(){
   stopAim();
   stopFoeTimer();
   B.busy = true;
+  B.aim = null;
 
   if (S){
     S.player.coins = Math.max(0, (S.player.coins || 0) - CONFIG.LOSE_COST);
@@ -2357,10 +2455,6 @@ function loseBattle(){
   };
   B.msg = '戰敗…扣除 ' + CONFIG.LOSE_COST + ' 個金幣。';
 
-  if (B.mode === 'training'){
-    B.myHp = B.myHpMax;
-  }
-
   save();
   renderBattle();
 }
@@ -2369,12 +2463,11 @@ function loseBattle(){
 sheet.addEventListener('click', e => {
   const trainCard = e.target.closest('[data-train]');
   if (trainCard){
-    const f = FORM_MAP[trainCard.dataset.train];
-    if (f){
+    const baseId = trainCard.dataset.train;
+    const lv = parseInt(trainCard.dataset.level, 10);
+    if (baseId && !isNaN(lv)){
       closeSheet();
-      const mon = partnerMonster();
-      const lv = clamp((mon ? mon.level : CONFIG.START_LEVEL) - 2, CONFIG.MIN_LEVEL, CONFIG.MAX_LEVEL);
-      startBattle('training', f.id, lv);
+      startBattle('training', baseId, lv);
     }
     return;
   }
