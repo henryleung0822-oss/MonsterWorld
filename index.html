@@ -601,7 +601,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
         <button class="btn primary" id="btn-new">開始新冒險</button>
         <button class="btn ghost" id="btn-continue" hidden>繼續冒險</button>
       </div>
-      <div class="ver">v0.4.1 ・ 對戰系統</div>
+      <div class="ver">v0.4.2 ・ 對戰系統</div>
     </section>
 
     <!-- ========== 選擇主角 ========== -->
@@ -686,7 +686,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
             <span class="who-ico" id="mini-avatar">—</span>
             <b id="mini-name">—</b>
           </div>
-          <div class="row"><span>圖鑑</span><b id="mini-dex">0 / 25</b></div>
+          <div class="row"><span>圖鑑</span><b id="mini-dex">0 / 28</b></div>
           <div class="row"><span>持有精靈</span><b id="mini-owned">1</b></div>
           <div class="row"><span>完成任務</span><b id="mini-quest">0</b></div>
         </div>
@@ -839,12 +839,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 <script>
 "use strict";
 /* ============================================================
-   異世界精靈 Monster World — v0.4.1
+   異世界精靈 Monster World — v0.4.2
    ============================================================ */
 
 /* ---------- 0. 可調參數 ---------- */
 const CONFIG = {
-  VERSION:'0.4.1',
+  VERSION:'0.4.2',
   SAVE_KEY:'monsterworld.save.v1',
   START_COINS:1000,
   START_LEVEL:5,
@@ -853,7 +853,7 @@ const CONFIG = {
   STAT_JITTER:5,
   STAT_SCALE:500,
   STAT_PEAK:505,
-  DEX_TOTAL:25,
+  DEX_TOTAL:28,
   RUN_COST:10,
   LOSE_COST:10,
   AIM_BASE:36,
@@ -911,6 +911,31 @@ const DEX = [
   ]},
   { key:'monster_05', element:'earth', forms:[
     {id:'monster_05_a', name:'土匪龍', avg:475, max:{hp:465,atk:480,def:480,spd:475,charm:475}, evo:null}
+  ]},
+  { key:'monster_06', element:'fire', forms:[
+    {id:'monster_06_a', name:'小赤兔', avg:275, max:{hp:270,atk:265,def:280,spd:285,charm:275}, evo:20},
+    {id:'monster_06_b', name:'赤焰兔', avg:375, max:{hp:370,atk:365,def:380,spd:385,charm:375}, evo:45},
+    {id:'monster_06_c', name:'烈焰兔', avg:475, max:{hp:470,atk:465,def:480,spd:485,charm:475}, evo:null}
+  ]},
+  { key:'monster_07', element:'water', forms:[
+    {id:'monster_07_a', name:'小海龜', avg:275, max:{hp:285,atk:260,def:290,spd:250,charm:290}, evo:20},
+    {id:'monster_07_b', name:'海浪龜', avg:375, max:{hp:385,atk:360,def:390,spd:350,charm:390}, evo:45},
+    {id:'monster_07_c', name:'海嘯龜', avg:475, max:{hp:485,atk:460,def:490,spd:450,charm:490}, evo:null}
+  ]},
+  { key:'monster_08', element:'wood', forms:[
+    {id:'monster_08_a', name:'草根犬', avg:275, max:{hp:285,atk:275,def:275,spd:280,charm:260}, evo:20},
+    {id:'monster_08_b', name:'盛葉犬', avg:375, max:{hp:385,atk:375,def:375,spd:380,charm:360}, evo:45},
+    {id:'monster_08_c', name:'森林犬', avg:475, max:{hp:485,atk:475,def:475,spd:480,charm:460}, evo:null}
+  ]},
+  { key:'monster_09', element:'metal', forms:[
+    {id:'monster_09_a', name:'小電鳥', avg:275, max:{hp:275,atk:280,def:270,spd:280,charm:270}, evo:20},
+    {id:'monster_09_b', name:'雷電鳥', avg:375, max:{hp:375,atk:380,def:370,spd:380,charm:370}, evo:45},
+    {id:'monster_09_c', name:'轟雷鳥', avg:475, max:{hp:475,atk:480,def:470,spd:480,charm:470}, evo:null}
+  ]},
+  { key:'monster_10', element:'earth', forms:[
+    {id:'monster_10_a', name:'鑽地鼠', avg:275, max:{hp:275,atk:290,def:275,spd:265,charm:270}, evo:20},
+    {id:'monster_10_b', name:'挖土鼠', avg:375, max:{hp:375,atk:390,def:375,spd:365,charm:370}, evo:45},
+    {id:'monster_10_c', name:'震地鼠', avg:475, max:{hp:475,atk:490,def:475,spd:465,charm:470}, evo:null}
   ]}
 ];
 const DEX_MAP = Object.fromEntries(DEX.map(f => [f.key, f]));
@@ -929,7 +954,7 @@ const FORM_MAP = Object.fromEntries(DEX_FORMS.map(f => [f.id, f]));
 const SKILLS = {
   f_01:{id:'f_01', name:'噴火',     power:50,  acc:100, effect:'沒有特殊效果', element:'fire'},
   f_02:{id:'f_02', name:'火龍捲',   power:60,  acc:90,  effect:'每2秒減少對方血量8%', element:'fire', effectType:'dot',   value:8,  target:'foe'},
-  f_03:{id:'f_03', name:'火花彈',   power:10,  acc:70,  effect:'每2秒減少對方血量10%', element:'fire', effectType:'dot',   value:10, target:'foe'},
+  f_03:{id:'f_03', name:'火花彈',   power:80,  acc:70,  effect:'每2秒減少對方血量10%', element:'fire', effectType:'dot',   value:10, target:'foe'},
   f_04:{id:'f_04', name:'烈焰衝撞', power:90,  acc:80,  effect:'沒有特殊效果', element:'fire'},
   f_05:{id:'f_05', name:'熱風掃場', power:75,  acc:90,  effect:'沒有特殊效果', element:'fire'},
   f_06:{id:'f_06', name:'熔岩風暴', power:85,  acc:85,  effect:'沒有特殊效果', element:'fire'},
@@ -953,16 +978,16 @@ const SKILLS = {
   t_02:{id:'t_02', name:'落葉旋風', power:70,  acc:80,  effect:'此對戰期間增加己方的速度10%', element:'wood', effectType:'mod', value:10, stat:'spd', target:'self'},
   t_03:{id:'t_03', name:'藤鞭抽擊', power:80,  acc:90,  effect:'沒有特殊效果', element:'wood'},
   t_04:{id:'t_04', name:'寄生種子', power:60,  acc:80,  effect:'每2秒回復己方血量8%', element:'wood', effectType:'dot', value:8, target:'self'},
-  t_05:{id:'t_05', name:'光合回復', power:10,  acc:100, effect:'每2秒回復己方血量10%', element:'wood', effectType:'dot', value:10, target:'self'},
+  t_05:{id:'t_05', name:'光合回復', power:80,  acc:100, effect:'每2秒回復己方血量10%', element:'wood', effectType:'dot', value:10, target:'self'},
   t_06:{id:'t_06', name:'木角衝撞', power:85,  acc:95,  effect:'此對戰期間減少對方的速度10%', element:'wood', effectType:'mod', value:10, stat:'spd', target:'foe'},
   t_07:{id:'t_07', name:'落葉旋風', power:90,  acc:70,  effect:'沒有特殊效果', element:'wood'},
-  t_08:{id:'t_08', name:'青草場地', power:20,  acc:100, effect:'每2秒回復己方血量15%', element:'wood', effectType:'dot', value:15, target:'self'},
+  t_08:{id:'t_08', name:'青草場地', power:70,  acc:95,  effect:'每2秒回復己方血量15%', element:'wood', effectType:'dot', value:15, target:'self'},
   t_09:{id:'t_09', name:'巨木重壓', power:100, acc:90,  effect:'沒有特殊效果', element:'wood'},
   t_10:{id:'t_10', name:'木槌重擊', power:90,  acc:100, effect:'沒有特殊效果', element:'wood'},
 
   m_01:{id:'m_01', name:'銳爪連斬', power:50,  acc:100, effect:'沒有特殊效果', element:'metal'},
   m_02:{id:'m_02', name:'鐵尾橫掃', power:80,  acc:95,  effect:'此對戰期間減少對方的速度5%', element:'metal', effectType:'mod', value:5, stat:'spd', target:'foe'},
-  m_03:{id:'m_03', name:'鐵壁防禦', power:10,  acc:90,  effect:'此對戰期間增加己方的防禦力10%', element:'metal', effectType:'mod', value:10, stat:'def', target:'self'},
+  m_03:{id:'m_03', name:'鐵壁防禦', power:70,  acc:90,  effect:'此對戰期間增加己方的防禦力10%', element:'metal', effectType:'mod', value:10, stat:'def', target:'self'},
   m_04:{id:'m_04', name:'刀刃風暴', power:30,  acc:85,  effect:'每2秒減少對方血量6%', element:'metal', effectType:'dot', value:6, target:'foe'},
   m_05:{id:'m_05', name:'金屬音爆', power:75,  acc:95,  effect:'此對戰期間減少對方的防禦力10%', element:'metal', effectType:'mod', value:10, stat:'def', target:'foe'},
   m_06:{id:'m_06', name:'反射裝甲', power:80,  acc:70,  effect:'額外減少對方餘下的血量10%', element:'metal', effectType:'extra', value:10, target:'foe'},
@@ -988,7 +1013,12 @@ const FORM_SKILLS = {
   monster_02:['w_01','w_02','w_03','w_04','w_05','w_06','w_07','w_08'],
   monster_03:['t_01','t_02','t_03','t_04','t_05','t_06','t_07','t_08'],
   monster_04:['m_01','m_02','m_03','m_04','m_05','m_06','m_07','m_08'],
-  monster_05:['g_01','g_02','g_03','g_04','g_05','g_06','g_07','g_08']
+  monster_05:['g_01','g_02','g_03','g_04','g_05','g_06','g_07','g_08'],
+  monster_06:['f_01','f_03','f_04','f_07','f_06','f_02','f_08','f_10'],
+  monster_07:['w_01','w_02','w_03','w_05','w_09','w_04','w_08','w_10'],
+  monster_08:['t_01','t_02','t_05','t_07','t_04','t_08','t_09','t_10'],
+  monster_09:['m_01','m_03','m_04','m_05','m_06','m_08','m_09','m_10'],
+  monster_10:['g_01','g_02','g_03','g_04','g_06','g_07','g_09','g_10']
 };
 
 const SKILL_UNLOCK = [1, 8, 12, 16, 24, 30, 37, 45];
@@ -2668,7 +2698,6 @@ function applySkillEffect(skill, caster){
     });
     ensureDotLoop();
   } else if (skill.effectType === 'mod'){
-    // 一次性：同一招式對同一目標在該場對戰中只套用一次
     if (!B.appliedMods) B.appliedMods = new Set();
     const modKey = skill.id + ':' + caster + ':' + targetSide;
     if (B.appliedMods.has(modKey)) return;
@@ -2683,7 +2712,6 @@ function applySkillEffect(skill, caster){
     } else {
       statsObj[stat] = Math.max(1, Math.round(baseVal * (1 - mul)));
     }
-    // 血條上限同步
     if (stat === 'hp'){
       if (targetSide === 'me'){
         B.myHpMax = Math.max(1, statsObj.hp);
