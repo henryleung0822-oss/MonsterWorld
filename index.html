@@ -1,4 +1,4 @@
-a<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -384,6 +384,19 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   overflow:hidden;text-overflow:ellipsis}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* 收集盒排序欄 */
+.box-filter{display:flex;align-items:center;gap:calc(var(--u)*2);
+  font-size:calc(var(--u)*2.8);color:#5d6f83;
+  padding:calc(var(--u)*1.4) calc(var(--u)*2);
+  background:rgba(255,255,255,.94);border-radius:calc(var(--u)*2);
+  border:1px solid rgba(78,105,140,.14)}
+.box-filter label{font-weight:800;color:#3d5168;white-space:nowrap}
+.box-filter select{flex:1;height:calc(var(--u)*7.6);
+  padding:0 calc(var(--u)*2);border-radius:calc(var(--u)*1.8);
+  border:1px solid rgba(90,125,165,.30);background:#fff;
+  font-family:inherit;font-size:calc(var(--u)*2.9);color:#1f2d3d;
+  outline:none;cursor:pointer}
+
 /* ============================================================
    對戰畫面
 ============================================================ */
@@ -460,8 +473,8 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .battle-box-wrap{position:relative;z-index:2;flex:1;min-height:0;
   display:flex;justify-content:center;align-items:flex-start;
   padding:0 calc(var(--u)*4.6) calc(var(--u)*4.6)}
-.battle-box{width:100%;height:100%;max-height:calc(var(--u)*62);
-  min-height:calc(var(--u)*42);
+.battle-box{width:100%;height:100%;
+  min-height:calc(var(--u)*50);
   border-radius:calc(var(--u)*3.2);
   background:rgba(255,255,255,.94);
   border:1px solid rgba(255,255,255,.98);
@@ -471,12 +484,13 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   overflow-y:auto}
 
 .battle-wait{display:flex;align-items:center;justify-content:center;height:100%;
-  font-size:calc(var(--u)*4.4);font-weight:800;color:#7a8b9e;letter-spacing:.12em;
+  font-size:calc(var(--u)*5.6);font-weight:800;color:#7a8b9e;letter-spacing:.12em;
   text-align:center}
 
-.battle-skills{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2)}
-.battle-skill{display:flex;flex-direction:column;gap:calc(var(--u)*.6);
-  padding:calc(var(--u)*1.8) calc(var(--u)*2);
+/* 招式四行由上而下排列 */
+.battle-skills{display:flex;flex-direction:column;gap:calc(var(--u)*1.6);flex:1}
+.battle-skill{display:flex;flex-direction:column;gap:calc(var(--u)*.5);
+  padding:calc(var(--u)*1.6) calc(var(--u)*2);
   border-radius:calc(var(--u)*2.2);
   border:2px solid transparent;
   background:color-mix(in srgb,var(--c1,#7fa8d8) 12%,#ffffff);
@@ -485,14 +499,14 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .battle-skill.on{border-color:color-mix(in srgb,var(--c1,#7fa8d8) 80%,#ffffff);
   background:color-mix(in srgb,var(--c1,#7fa8d8) 26%,#ffffff)}
 .battle-skill .bs-top{display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--u)*1)}
-.battle-skill .bs-top b{font-size:calc(var(--u)*3);font-weight:800;color:#22303f;
+.battle-skill .bs-top b{font-size:calc(var(--u)*3.4);font-weight:800;color:#22303f;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.battle-skill .bs-top span{font-size:calc(var(--u)*2.2);font-weight:800;color:#6b8299;
+.battle-skill .bs-top span{font-size:calc(var(--u)*2.4);font-weight:800;color:#6b8299;
   white-space:nowrap}
-.battle-skill .bs-sub{font-size:calc(var(--u)*2.2);color:#7a8b9e;
+.battle-skill .bs-sub{font-size:calc(var(--u)*2.3);color:#7a8b9e;
   font-variant-numeric:tabular-nums}
-.battle-skill em{display:block;font-style:normal;font-size:calc(var(--u)*2.1);color:#8496a9;
-  line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;
+.battle-skill em{display:block;font-style:normal;font-size:calc(var(--u)*2.2);color:#8496a9;
+  line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;
   -webkit-box-orient:vertical}
 .battle-skill .bs-empty{font-size:calc(var(--u)*2.6);color:#b8c4d2;text-align:center;
   padding:calc(var(--u)*2) 0}
@@ -587,7 +601,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
         <button class="btn primary" id="btn-new">開始新冒險</button>
         <button class="btn ghost" id="btn-continue" hidden>繼續冒險</button>
       </div>
-      <div class="ver">v0.3.2 ・ 對戰系統</div>
+      <div class="ver">v0.4.1 ・ 對戰系統</div>
     </section>
 
     <!-- ========== 選擇主角 ========== -->
@@ -698,7 +712,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
           <button data-menu="items">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
               <path d="M8 9.2h8l2.2 9.4a1.4 1.4 0 0 1-1.4 1.8H7.2a1.4 1.4 0 0 1-1.4-1.8z"/><path d="M9.2 9.2V6.4a2.8 2.8 0 0 1 5.6 0v2.8"/></svg>
-            <span>道具</span>
+            <span>背包</span>
           </button>
           <button data-menu="shop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -825,12 +839,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 <script>
 "use strict";
 /* ============================================================
-   異世界精靈 Monster World — v0.3.2
+   異世界精靈 Monster World — v0.4.1
    ============================================================ */
 
 /* ---------- 0. 可調參數 ---------- */
 const CONFIG = {
-  VERSION:'0.3.2',
+  VERSION:'0.4.1',
   SAVE_KEY:'monsterworld.save.v1',
   START_COINS:1000,
   START_LEVEL:5,
@@ -850,7 +864,9 @@ const CONFIG = {
   FOE_B_MAX:1.5,
   POTION_PRICE:50,
   CARD_PRICE:50,
-  CARD_VALUE:0.4
+  CARD_VALUE:0.4,
+  TRAIN_COIN_MULT:5,
+  WILD_COIN_MULT:1
 };
 
 /* ---------- 1. 素材路徑 ---------- */
@@ -1166,6 +1182,19 @@ function dexProgress(){
   return caught + ' / ' + DEX_FORMS.length;
 }
 
+function syncDexCaught(){
+  if (!S) return;
+  if (!S.dexCaught) S.dexCaught = {};
+  if (!S.dexSeen) S.dexSeen = {};
+  S.monsters.forEach(m => {
+    const d = describe(m);
+    if (d){
+      S.dexCaught[d.form.id] = true;
+      S.dexSeen[d.form.id] = true;
+    }
+  });
+}
+
 function familyKeyOf(mon){
   if (!mon) return null;
   if (mon.dexKey) return mon.dexKey;
@@ -1454,10 +1483,13 @@ sheet.addEventListener('click', e => {
   if (e.target.closest('#btn-skill-confirm')){ confirmSkillPick(); return; }
 
   const monCard = e.target.closest('.mon-card[data-uid]');
-  if (monCard && !e.target.closest('[data-fuse]') && !e.target.closest('[data-sell]')){
+  if (monCard && !e.target.closest('[data-fuse]') && !e.target.closest('[data-sell]') && !e.target.closest('[data-partner]')){
     renderMonsterDetail(monCard.dataset.uid);
     return;
   }
+
+  const partnerBtn = e.target.closest('[data-partner]');
+  if (partnerBtn){ switchPartner(partnerBtn.dataset.partner); return; }
 
   const fuseBtn = e.target.closest('[data-fuse]');
   if (fuseBtn){ fuseMonster(fuseBtn.dataset.fuse); return; }
@@ -1530,12 +1562,11 @@ $('#menu').addEventListener('click', e => {
   if (key === 'training') return renderTraining();
   if (key === 'world') return renderWorld();
   if (key === 'shop') return renderShop();
+  if (key === 'items') return renderBag();
   return renderComingSoon(key);
 });
 
 const MENU_META = {
-  items : {title:'道具',   lines:['道具欄位已建立，可在商店購買。'],
-           todo:['精靈球、藥水、進化石','背包分類與使用流程']},
   quests: {title:'任務',   lines:['任務系統會記錄主線與每日任務的完成狀態。'],
            todo:['主線任務','每日任務與獎勵','任務進度追蹤']}
 };
@@ -1550,7 +1581,32 @@ function renderComingSoon(key){
   );
 }
 
-/* ---------- 14a. 商店 ---------- */
+/* ---------- 14a. 背包 ---------- */
+function renderBag(){
+  const items = (S && S.items) || {};
+  const keys = Object.keys(items).filter(k => items[k] > 0 && ITEM_DEFS[k]);
+  const list = keys.length
+    ? keys.map(k => {
+        const def = ITEM_DEFS[k];
+        return '<div class="mon-card" style="align-items:center">'
+          + '<div class="sprite-box" style="width:calc(var(--u)*12);height:calc(var(--u)*12);background:rgba(143,192,242,.2)">'
+          +   '<div style="font-size:calc(var(--u)*4.4);font-weight:800;color:' + def.color + '">' + def.icon + '</div>'
+          + '</div>'
+          + '<div class="mon-info">'
+          +   '<div class="mon-line1"><span class="mon-name">' + def.name + '</span></div>'
+          +   '<div class="note" style="margin:0;padding:calc(var(--u)*1) calc(var(--u)*1.6);font-size:calc(var(--u)*2.6)">' + def.desc + '</div>'
+          +   '<div class="avg-tag">持有 ' + items[k] + '</div>'
+          + '</div>'
+          + '</div>';
+      }).join('')
+    : '<div class="note">目前沒有道具。可到商店購買。</div>';
+  openSheet('背包', ''
+    + '<div class="note">持有的道具會列於下方。道具用於對戰中的「道具」指令。</div>'
+    + '<div class="list">' + list + '</div>'
+  );
+}
+
+/* ---------- 14b. 商店 ---------- */
 function renderShop(){
   const coins = S ? S.player.coins : 0;
   const items = (S && S.items) || {};
@@ -1567,7 +1623,7 @@ function renderShop(){
 function shopRow(key, name, desc, price, owned){
   return '<div class="mon-card" style="align-items:center">'
     + '<div class="sprite-box" style="width:calc(var(--u)*12);height:calc(var(--u)*12);background:rgba(143,192,242,.2)">'
-    +   '<div style="font-size:calc(var(--u)*4);font-weight:800;color:#4f8ad4">' + (key === 'potion' ? '藥' : '卡') + '</div>'
+    +   '<div style="font-size:calc(var(--u)*4.4);font-weight:800;color:' + (key === 'potion' ? '#4ade80' : '#f59e0b') + '">' + (key === 'potion' ? '藥' : '卡') + '</div>'
     + '</div>'
     + '<div class="mon-info">'
     +   '<div class="mon-line1"><span class="mon-name">' + name + '</span></div>'
@@ -1599,11 +1655,10 @@ function buyItem(key){
   renderMain();
 }
 
-/* ---------- 14b. 訓練所（三位對手） ---------- */
+/* ---------- 14c. 訓練所 ---------- */
 function trainingOpponents(){
   const mon = partnerMonster();
   if (!mon) return [];
-  const myDesc = describe(mon);
   const myFam = familyKeyOf(mon);
   const myLevel = mon.level;
 
@@ -1654,13 +1709,13 @@ function renderTraining(){
   }).join('');
 
   openSheet('訓練所', ''
-    + '<div class="note">選擇對手進行訓練對戰。戰勝可獲得經驗值，失敗不會失去精靈。<br>'
+    + '<div class="note">選擇對手進行訓練對戰。戰勝可獲得經驗值與金幣，失敗不會失去精靈。<br>'
     + '對戰結束並返回後，精靈血量會回復至滿血。</div>'
     + '<div class="list">' + cards + '</div>'
   );
 }
 
-/* ---------- 14c. 異世界（簡易入口） ---------- */
+/* ---------- 14d. 異世界 ---------- */
 function renderWorld(){
   openSheet('異世界', ''
     + '<div class="note">踏入異世界，遭遇野生精靈。<br>'
@@ -1672,17 +1727,58 @@ function renderWorld(){
 }
 
 /* ---------- 15. 收集盒 ---------- */
+let boxSort = 'default';
+
+function famNum(key){
+  const m = String(key).match(/monster_(\d+)/);
+  return m ? parseInt(m[1], 10) : 999;
+}
+
+function sortMonsters(list){
+  const copy = list.slice();
+  copy.sort((a, b) => {
+    const aIsPartner = a.uid === S.partnerUid;
+    const bIsPartner = b.uid === S.partnerUid;
+    if (aIsPartner && !bIsPartner) return -1;
+    if (bIsPartner && !aIsPartner) return 1;
+
+    const da = describe(a), db = describe(b);
+    if (!da || !db) return 0;
+    const numA = famNum(da.fam.key) * 100 + da.formIndex;
+    const numB = famNum(db.fam.key) * 100 + db.formIndex;
+
+    switch (boxSort){
+      case 'element': {
+        const ea = da.element.name, eb = db.element.name;
+        if (ea !== eb) return ea.localeCompare(eb);
+        return numA - numB;
+      }
+      case 'level_asc':  return a.level - b.level || numA - numB;
+      case 'level_desc': return b.level - a.level || numA - numB;
+      case 'avg_asc':    return da.avg - db.avg || numA - numB;
+      case 'avg_desc':   return db.avg - da.avg || numA - numB;
+      default:           return numA - numB;
+    }
+  });
+  return copy;
+}
+
 function renderBox(){
-  const cards = S.monsters.map(m => {
+  const sorted = sortMonsters(S.monsters);
+  const cards = sorted.map(m => {
     const desc = describe(m);
     if (!desc) return '';
     const isPartner = m.uid === S.partnerUid;
     const extra = isPartner ? '' :
-      '<div style="display:flex;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*1.4)">'
-      + '<button class="btn ghost small" style="flex:1;height:calc(var(--u)*7);font-size:calc(var(--u)*2.8)" '
-      +   'data-fuse="' + m.uid + '">融合（+' + desc.avg + ' EXP）</button>'
-      + '<button class="btn danger small" style="flex:1;height:calc(var(--u)*7);font-size:calc(var(--u)*2.8)" '
-      +   'data-sell="' + m.uid + '">出售（+' + (desc.avg * 2) + ' 金幣）</button>'
+      '<div style="display:flex;flex-direction:column;gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*1.4)">'
+      + '<button class="btn primary small" style="height:calc(var(--u)*7);font-size:calc(var(--u)*2.8)" '
+      +   'data-partner="' + m.uid + '">替換為拍檔</button>'
+      + '<div style="display:flex;gap:calc(var(--u)*1.6)">'
+      +   '<button class="btn ghost small" style="flex:1;height:calc(var(--u)*7);font-size:calc(var(--u)*2.8)" '
+      +     'data-fuse="' + m.uid + '">融合（+' + desc.avg + ' EXP）</button>'
+      +   '<button class="btn danger small" style="flex:1;height:calc(var(--u)*7);font-size:calc(var(--u)*2.8)" '
+      +     'data-sell="' + m.uid + '">出售（+' + (desc.avg * 2) + ' 金幣）</button>'
+      + '</div>'
       + '</div>';
     return '<div class="mon-card" data-uid="' + m.uid + '" style="flex-direction:column;align-items:stretch">'
       + '<div style="display:flex;gap:calc(var(--u)*3);align-items:center">'
@@ -1703,9 +1799,41 @@ function renderBox(){
   }).join('');
 
   openSheet('收集盒（' + S.monsters.length + '）', ''
-    + '<div class="note">點選精靈可查看詳細資料。非夥伴精靈可進行融合或出售。</div>'
+    + '<div class="box-filter">'
+    +   '<label for="box-sort">排序</label>'
+    +   '<select id="box-sort">'
+    +     '<option value="default">預設（拍檔置頂・編號遞增）</option>'
+    +     '<option value="element">依屬性</option>'
+    +     '<option value="level_asc">依等級（低到高）</option>'
+    +     '<option value="level_desc">依等級（高到低）</option>'
+    +     '<option value="avg_asc">依平均能力值（低到高）</option>'
+    +     '<option value="avg_desc">依平均能力值（高到低）</option>'
+    +   '</select>'
+    + '</div>'
+    + '<div class="note">點選精靈可查看詳細資料。非夥伴精靈可替換為拍檔、融合或出售。</div>'
     + '<div class="list">' + cards + '</div>'
   );
+  const sel = document.getElementById('box-sort');
+  if (sel){
+    sel.value = boxSort;
+    sel.addEventListener('change', () => {
+      boxSort = sel.value;
+      renderBox();
+    });
+  }
+}
+
+function switchPartner(uid){
+  if (!S) return;
+  const mon = S.monsters.find(m => m.uid === uid);
+  if (!mon) return;
+  if (mon.uid === S.partnerUid){ toast('已經是拍檔'); return; }
+  S.partnerUid = uid;
+  save();
+  const desc = describe(mon);
+  toast('已將 ' + (desc ? desc.form.name : '精靈') + ' 設為拍檔');
+  renderBox();
+  renderMain();
 }
 
 function fuseMonster(uid){
@@ -1793,7 +1921,8 @@ function renderMonsterDetail(uid){
     + '<div class="sec-title">招式</div>'
     + skillHtml
     + (isPartner ? '' :
-      '<div style="display:flex;gap:calc(var(--u)*2)">'
+      '<button class="btn primary small" data-partner="' + mon.uid + '">替換為拍檔</button>'
+      + '<div style="display:flex;gap:calc(var(--u)*2)">'
       + '<button class="btn ghost small" data-fuse="' + mon.uid + '">融合（+' + desc.avg + ' EXP）</button>'
       + '<button class="btn danger small" data-sell="' + mon.uid + '">出售（+' + (desc.avg * 2) + ' 金幣）</button>'
       + '</div>')
@@ -1863,6 +1992,8 @@ function confirmSkillPick(){
 
 /* ---------- 16. 圖鑑 ---------- */
 function renderDex(){
+  syncDexCaught();
+
   const cells = DEX_FORMS.map(f => {
     const seen   = !!(S.dexSeen   && S.dexSeen[f.id]);
     const caught = !!(S.dexCaught && S.dexCaught[f.id]);
@@ -1883,7 +2014,7 @@ function renderDex(){
   const built = DEX_FORMS.filter(f => f.name).length;
   openSheet('圖鑑（' + dexProgress() + '）', ''
     + '<div class="note">共 ' + total + ' 個進化階段（' + DEX.length + ' 個精靈家族，含 ' + built
-    + ' 個階段已建檔）。遇見過就會顯示圖片，收服後才會有綠色剔號。</div>'
+    + ' 個階段已建檔）。遇見過就會顯示圖片，曾持有過（捕獲或進化）才會有綠色剔號。</div>'
     + '<div class="dex-grid">' + cells + '</div>'
   );
 }
@@ -1918,7 +2049,6 @@ function elementMultiplier(atkEl, defEl){
   return 1;
 }
 
-/* 建立敵方：回傳物件新增 famKey 與 roll，讓捕獲後能被 describe() 正確解析 */
 function makeFoe(baseFormId, level, useJitter){
   const baseForm = FORM_MAP[baseFormId];
   if (!baseForm) return null;
@@ -1937,13 +2067,13 @@ function makeFoe(baseFormId, level, useJitter){
 
   return {
     baseFormId: baseFormId,
-    famKey: fam.key,           // 修正：捕獲後用此作為新精靈的 dex
+    famKey: fam.key,
     formId: actualFormId,
     form: desc.form,
     element: fam.element,
     level: level,
     desc: desc,
-    roll: roll,                // 修正：捕獲後沿用敵方擲出的隨機值
+    roll: roll,
     skills: chosen.map(id => SKILLS[id]).filter(Boolean),
     hpMax: desc.stats.hp,
     hpNow: desc.stats.hp
@@ -1969,6 +2099,9 @@ const B = {
   foeTimer: null,
   foeNextAt: 0,
   foeRemaining: null,
+  dotEffects: [],
+  dotTimer: null,
+  appliedMods: new Set(),
   log: [],
   startTime: 0
 };
@@ -1988,6 +2121,7 @@ function startBattle(mode, foeFormId, foeLevel){
 
   stopAim();
   stopFoeTimer();
+  stopDotLoop();
 
   B.active = true;
   B.mode = mode;
@@ -2008,6 +2142,9 @@ function startBattle(mode, foeFormId, foeLevel){
   B.foeTimer = null;
   B.foeNextAt = 0;
   B.foeRemaining = null;
+  B.dotEffects = [];
+  B.dotTimer = null;
+  B.appliedMods = new Set();
   B.log = [];
   B.startTime = Date.now();
 
@@ -2023,6 +2160,7 @@ function startBattle(mode, foeFormId, foeLevel){
 function endBattle(){
   stopAim();
   stopFoeTimer();
+  stopDotLoop();
   B.active = false;
   B.busy = false;
   B.aim = null;
@@ -2030,6 +2168,8 @@ function endBattle(){
   B.cmd = null;
   B.started = false;
   B.foeRemaining = null;
+  B.dotEffects = [];
+  B.appliedMods = new Set();
 
   if (B.myMon) B.myMon.hpNow = null;
 
@@ -2108,7 +2248,7 @@ function renderBattleBox(){
       const s = B.mySkills[i];
       if (s){
         cells.push('<button class="battle-skill" data-skill="' + s.id + '" style="--c1:' + el.c1 + '">'
-          + '<div class="bs-top"><b>' + s.name + '</b><span>' + s.power + '</span></div>'
+          + '<div class="bs-top"><b>' + s.name + '</b><span>威力 ' + s.power + '</span></div>'
           + '<div class="bs-sub">命中 ' + s.acc + '%</div>'
           + '<em>' + s.effect + '</em></button>');
       } else {
@@ -2244,7 +2384,7 @@ function useItem(key){
   }
 }
 
-/* ---------- 捕獲（修正：使用 foe.famKey 與 foe.roll，捕獲後可正常顯示） ---------- */
+/* ---------- 捕獲 ---------- */
 function tryCapture(){
   if (!S || !S.items.ball || S.items.ball <= 0) return;
   const foe = B.foe;
@@ -2262,7 +2402,7 @@ function tryCapture(){
   if (success){
     const newMon = {
       uid: uid(),
-      dex: foe.famKey || (foe.desc && foe.desc.fam && foe.desc.fam.key), // 修正：取家族鍵
+      dex: foe.famKey || (foe.desc && foe.desc.fam && foe.desc.fam.key),
       level: foe.level,
       exp: 0,
       roll: foe.roll || (foe.desc && foe.desc.roll) || rollStats(),
@@ -2276,6 +2416,7 @@ function tryCapture(){
     B.msg = '收服成功！' + foe.form.name + ' 加入了隊伍！';
     B.result = { win: true, exp: 0, coins: 0, capture: true };
     stopFoeTimer();
+    stopDotLoop();
     B.busy = true;
     save();
     renderBattle();
@@ -2289,6 +2430,7 @@ function tryCapture(){
 function doRun(){
   if (!S) return;
   stopFoeTimer();
+  stopDotLoop();
   S.player.coins = Math.max(0, (S.player.coins || 0) - CONFIG.RUN_COST);
   B.msg = '你放棄了對戰，扣除 ' + CONFIG.RUN_COST + ' 個金幣。';
   B.result = {win:false, exp:0, coins:-CONFIG.RUN_COST, run:true};
@@ -2299,7 +2441,7 @@ function doRun(){
   renderBattle();
 }
 
-/* ---------- 18c. 瞄準（6 秒一圈，P/Q/R 循環） ---------- */
+/* ---------- 18c. 瞄準 ---------- */
 function stopAim(){
   if (B.aim && B.aim.raf){
     cancelAnimationFrame(B.aim.raf);
@@ -2409,7 +2551,6 @@ function renderAimPanel(){
     let p = a.mid + a.amp * tri;
     p = clamp(p, Math.min(a.P, a.Q), Math.max(a.P, a.Q));
     const ratio = (a.P - a.Q) > 0 ? (p - a.Q) / (a.P - a.Q) : 0.5;
-    // 顏色對比反轉：高百分比淺白、低百分比屬性色
     const op = 1 - 0.92 * clamp(ratio, 0, 1);
 
     segs.push('<path d="M ' + x0 + ' ' + y0
@@ -2452,7 +2593,8 @@ function updateAimUI(angle, pct){
 
 function fireWithAim(){
   if (!B.aim || !B.selectedSkill) return;
-  const pct = clamp(B.aim.pct, 0, 100) / 100;
+  const rawPct = B.aim.pct;
+  const pct = Math.max(0, rawPct) / 100;
   const skill = B.selectedSkill;
   stopAim();
   B.aim = null;
@@ -2476,6 +2618,8 @@ function resolvePlayerAttack(skill, aimRatio){
   const hit = aimRatio > 0 && dmg > 0;
   B.msg = '我方 ' + B.myDesc.form.name + ' 使用「' + skill.name + '」，'
         + (hit ? '造成 ' + dmg + ' 點傷害。' : '未能命中。');
+
+  if (hit) applySkillEffect(skill, 'me');
 
   B.log.push({
     who: 'me',
@@ -2505,6 +2649,113 @@ function resolvePlayerAttack(skill, aimRatio){
     renderBattle();
     pauseFoeTimer();
   }, 800);
+}
+
+/* ---------- 招式效果：DOT / MOD / EXTRA ---------- */
+function applySkillEffect(skill, caster){
+  if (!skill || !skill.effectType) return;
+  const isMe = caster === 'me';
+  const targetSide = (skill.target === 'self') ? caster : (isMe ? 'foe' : 'me');
+
+  if (skill.effectType === 'dot'){
+    const type = (skill.target === 'self') ? 'heal' : 'damage';
+    B.dotEffects.push({
+      side: targetSide,
+      type: type,
+      value: skill.value,
+      skillName: skill.name,
+      source: caster
+    });
+    ensureDotLoop();
+  } else if (skill.effectType === 'mod'){
+    // 一次性：同一招式對同一目標在該場對戰中只套用一次
+    if (!B.appliedMods) B.appliedMods = new Set();
+    const modKey = skill.id + ':' + caster + ':' + targetSide;
+    if (B.appliedMods.has(modKey)) return;
+    B.appliedMods.add(modKey);
+
+    const stat = skill.stat;
+    const statsObj = targetSide === 'me' ? B.myDesc.stats : B.foe.desc.stats;
+    const baseVal = statsObj[stat];
+    const mul = skill.value / 100;
+    if (skill.target === 'self'){
+      statsObj[stat] = Math.max(1, Math.round(baseVal * (1 + mul)));
+    } else {
+      statsObj[stat] = Math.max(1, Math.round(baseVal * (1 - mul)));
+    }
+    // 血條上限同步
+    if (stat === 'hp'){
+      if (targetSide === 'me'){
+        B.myHpMax = Math.max(1, statsObj.hp);
+        B.myHp = Math.min(B.myHp, B.myHpMax);
+      } else {
+        B.foeHpMax = Math.max(1, statsObj.hp);
+        B.foeHp = Math.min(B.foeHp, B.foeHpMax);
+      }
+      updateHpBar(targetSide,
+        targetSide === 'me' ? B.myHp : B.foeHp,
+        targetSide === 'me' ? B.myHpMax : B.foeHpMax);
+    }
+  } else if (skill.effectType === 'extra'){
+    const hpKey = targetSide === 'me' ? 'myHp' : 'foeHp';
+    const extra = Math.round(B[hpKey] * skill.value / 100);
+    B[hpKey] = Math.max(0, B[hpKey] - extra);
+    updateHpBar(targetSide, B[hpKey], targetSide === 'me' ? B.myHpMax : B.foeHpMax);
+    if (B.foeHp <= 0 && !B.result){
+      setTimeout(() => winBattle(), 400);
+    } else if (B.myHp <= 0 && !B.result){
+      setTimeout(() => loseBattle(), 400);
+    }
+  }
+}
+
+function ensureDotLoop(){
+  if (B.dotTimer) return;
+  B.dotTimer = setInterval(() => {
+    if (!B.active || B.result || !B.dotEffects.length){
+      if (!B.active || B.result) stopDotLoop();
+      return;
+    }
+    let changed = false;
+    const msgs = [];
+    B.dotEffects.forEach(e => {
+      const hpMax = e.side === 'me' ? B.myHpMax : B.foeHpMax;
+      const hpKey = e.side === 'me' ? 'myHp' : 'foeHp';
+      const delta = Math.round(hpMax * e.value / 100);
+      if (e.type === 'damage'){
+        B[hpKey] = Math.max(0, B[hpKey] - delta);
+      } else {
+        B[hpKey] = Math.min(hpMax, B[hpKey] + delta);
+      }
+      changed = true;
+      const sideLabel = e.side === 'me' ? '我方' : '敵方';
+      const sign = e.type === 'damage' ? '−' : '+';
+      msgs.push(sideLabel + ' ' + sign + delta);
+      B.log.push({
+        who: e.source === 'me' ? 'me' : 'foe',
+        skill: e.skillName + '（持續）',
+        dmg: delta,
+        time: (Date.now() - B.startTime) / 1000
+      });
+    });
+    if (changed){
+      updateHpBar('my', B.myHp, B.myHpMax);
+      updateHpBar('foe', B.foeHp, B.foeHpMax);
+      if (msgs.length && !B.result){
+        B.msg = '持續效果：' + msgs.join('、');
+        $('#b-msg').textContent = B.msg;
+      }
+      if (B.foeHp <= 0 && !B.result) winBattle();
+      else if (B.myHp <= 0 && !B.result) loseBattle();
+    }
+  }, 2000);
+}
+
+function stopDotLoop(){
+  if (B.dotTimer){
+    clearInterval(B.dotTimer);
+    B.dotTimer = null;
+  }
 }
 
 /* ---------- 18e. 敵方自動出招 ---------- */
@@ -2572,6 +2823,8 @@ function foeTurn(){
   B.msg = '敵方 ' + foe.form.name + ' 使用「' + skill.name + '」，'
         + '造成 ' + dmg + ' 點傷害。';
 
+  applySkillEffect(skill, 'foe');
+
   B.log.push({
     who: 'foe',
     skill: skill.name,
@@ -2594,6 +2847,7 @@ function winBattle(){
   if (B.result) return;
   stopAim();
   stopFoeTimer();
+  stopDotLoop();
   B.busy = true;
   B.aim = null;
 
@@ -2603,22 +2857,38 @@ function winBattle(){
   } else {
     exp = B.foe.desc.avg;
   }
+
+  const foeCharm = B.foe.desc.stats.charm;
+  const hpRatio = B.myHpMax > 0 ? B.myHp / B.myHpMax : 0;
+  const mult = B.mode === 'training' ? CONFIG.TRAIN_COIN_MULT : CONFIG.WILD_COIN_MULT;
+  const coins = Math.round(foeCharm * hpRatio * mult);
+
   const mon = B.myMon;
   const gainRes = gainExp(mon, exp);
 
   if (S){
+    S.player.coins += coins;
     S.stats.battles = (S.stats.battles || 0) + 1;
     S.stats.wins = (S.stats.wins || 0) + 1;
+    if (gainRes.evolved){
+      const nd = describe(mon);
+      if (nd){
+        if (!S.dexCaught) S.dexCaught = {};
+        S.dexCaught[nd.form.id] = true;
+        if (!S.dexSeen) S.dexSeen = {};
+        S.dexSeen[nd.form.id] = true;
+      }
+    }
   }
 
   B.result = {
     win: true,
     exp: exp,
-    coins: 0,
+    coins: coins,
     levels: gainRes.levels,
     evolved: gainRes.evolved
   };
-  B.msg = '勝利！獲得 ' + nf(exp) + ' 點經驗值。';
+  B.msg = '勝利！獲得 ' + nf(exp) + ' 點經驗值，' + nf(coins) + ' 個金幣。';
   if (gainRes.levels > 0) B.msg += ' 升級了 ' + gainRes.levels + ' 級！';
   if (gainRes.evolved) B.msg += ' 並且進化了！';
 
@@ -2630,6 +2900,7 @@ function loseBattle(){
   if (B.result) return;
   stopAim();
   stopFoeTimer();
+  stopDotLoop();
   B.busy = true;
   B.aim = null;
 
